@@ -28,7 +28,7 @@ td input{width:54px;text-align:center;padding:4px}input.ot{background:#fce4d6;co
 button.a{background:var(--blue);color:#fff;border:0;padding:7px 14px;border-radius:6px;cursor:pointer}
 button.d{background:none;border:0;color:var(--red);cursor:pointer;font-size:16px}
 .row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;align-items:center}canvas{max-height:300px}
-.hide{display:none}.mu{color:var(--mu)}small{font-size:11px}td[rowspan]{background:var(--card)}
+.hide{display:none}button.e{background:none;border:0;color:var(--blue);cursor:pointer;font-size:15px;margin-right:4px}.mu{color:var(--mu)}small{font-size:11px}td[rowspan]{background:var(--card)}
 </style></head><body>
 <header><h1>PRODUCTION TRACKER</h1><small>Daily · Hourly · Line-wise · Day-wise analysis</small></header>
 <div id="banner" class="hide"></div>
@@ -194,13 +194,27 @@ function renderSetup(){
    <input id="ss" placeholder="Style name" size="24"><input id="st" type="number" min="0" placeholder="Line daily target" style="width:150px"><button class="a" id="add">Add / Update</button></div>
   <p style="color:var(--mu);font-size:12px;margin-top:0">Several styles can be added to the same line; they share that line's one target. Leave the target empty to keep the existing one.</p>
   <table><tr><th>Line</th><th>Daily Target</th><th>H/Target</th><th>Style</th><th></th></tr>
-  ${ls.map(l=>{const ss=stylesOf(l);return ss.map((s,k)=>`<tr>`+(k===0?`<td rowspan="${ss.length}"><b>${esc(l)}</b></td><td rowspan="${ss.length}">${lt(l)}</td><td rowspan="${ss.length}">${ht(l)}</td>`:'')
-   +`<td class="l">${esc(s.style)}</td><td><button class="d" data-del="${sid(s.line,s.style)}" title="Delete">✕</button></td></tr>`).join('')}).join('')}</table></div>`;
+  ${ls.map(l=>{const ss=stylesOf(l);return ss.map((s,k)=>`<tr>`+(k===0?`<td rowspan="${ss.length}"><b>${esc(l)}</b></td><td rowspan="${ss.length}">${lt(l)} <button class="e" data-et="${esc(l)}" title="Edit target">✎</button></td><td rowspan="${ss.length}">${ht(l)}</td>`:'')
+   +`<td class="l">${esc(s.style)}</td><td><button class="e" data-es="${sid(s.line,s.style)}" title="Edit line / style">✎</button><button class="d" data-del="${sid(s.line,s.style)}" title="Delete">✕</button></td></tr>`).join('')}).join('')}</table></div>`;
   $('#add').onclick=()=>{ const l=$('#sl').value.trim(), s=$('#ss').value.trim(), tv=$('#st').value;
     if(!l||!s){alert('Enter line and style.');return;}
     if(tv===''&&!ls.includes(l)){alert('New line: enter its daily target.');return;}
     if(tv!=='') api.set('lines',sid(l,''),{line:l,target:Math.max(0,Math.floor(Number(tv))||0)});
     api.set('styles',sid(l,s),{line:l,style:s}); };
+  document.querySelectorAll('[data-et]').forEach(b=>b.onclick=()=>{ const l=b.dataset.et, v=prompt('New daily target for line '+l+':', lt(l));
+    if(v===null) return; if(v.trim()===''||isNaN(Number(v))){alert('Enter a number.');return;}
+    api.set('lines',sid(l,''),{line:l,target:Math.max(0,Math.floor(Number(v)))}); });
+  document.querySelectorAll('[data-es]').forEach(b=>b.onclick=()=>{
+    const old=styles.find(x=>sid(x.line,x.style)===b.dataset.es); if(!old) return;
+    const nl=prompt('Line:',old.line); if(nl===null) return; const ns=prompt('Style name:',old.style); if(ns===null) return;
+    const L2=nl.trim(), S2=ns.trim(); if(!L2||!S2){alert('Line and style cannot be empty.');return;}
+    const nid=sid(L2,S2); if(nid===b.dataset.es) return;
+    if(styles.some(x=>sid(x.line,x.style)===nid)){alert('That line + style already exists.');return;}
+    if(!lineNames().includes(L2)){ const tv=prompt('New line '+L2+': enter its daily target:'); if(tv===null||tv.trim()===''||isNaN(Number(tv))) return;
+      api.set('lines',sid(L2,''),{line:L2,target:Math.max(0,Math.floor(Number(tv)))}); }
+    Object.values(entries).filter(e=>e.line===old.line&&e.style===old.style).forEach(e=>{ const {id,...rest}=e, eid=e.date+'_'+nid;
+      api.set('entries',eid,{...rest,line:L2,style:S2}); api.del('entries',id); });
+    api.set('styles',nid,{line:L2,style:S2}); api.del('styles',b.dataset.es); });
   document.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{ if(confirm('Delete this style from Setup? (entries are kept)')) api.del('styles',b.dataset.del); });
 }
 
