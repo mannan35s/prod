@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Production Tracker</title>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+:root{--navy:#1f3864;--blue:#2e75b6;--light:#ddebf7;--bg:#f4f6fa;--card:#fff;--tx:#1a1a1a;--mu:#666;--bd:#d0d7e2;--red:#c00000;--grn:#1b7a3a}
+@media(prefers-color-scheme:dark){:root{--bg:#12161d;--card:#1b212b;--tx:#e8ecf1;--mu:#9aa5b4;--bd:#2f3846;--light:#243247;--red:#ff6b6b;--grn:#4cc77a}}
+*{box-sizing:border-box}body{margin:0;font:14px Arial,sans-serif;background:var(--bg);color:var(--tx)}
+header{background:var(--navy);color:#fff;padding:14px 20px}header h1{margin:0;font-size:20px}header small{opacity:.8}
+nav{display:flex;gap:4px;padding:10px 20px 0;flex-wrap:wrap;align-items:center}
+nav button{border:0;background:var(--card);color:var(--tx);padding:9px 18px;border-radius:8px 8px 0 0;cursor:pointer;font-weight:bold}
+nav button.on{background:var(--blue);color:#fff}nav .sp{flex:1}
+main{padding:16px 20px;max-width:1300px;margin:auto}
+#banner{background:#fff3cd;color:#664d03;padding:8px 20px;font-size:13px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:16px}
+.k{background:var(--card);border-radius:10px;padding:12px 14px;border-top:4px solid var(--blue)}
+.k b{display:block;font-size:11px;color:var(--mu);text-transform:uppercase}.k span{font-size:26px;font-weight:bold}
+.box{background:var(--card);border-radius:10px;padding:14px;margin-bottom:16px;overflow-x:auto}
+.box h3{margin:0 0 10px;color:var(--blue);font-size:15px}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(380px,1fr));gap:16px}
+table{border-collapse:collapse;width:100%}th{background:var(--blue);color:#fff;padding:6px;font-size:12px}
+td{border:1px solid var(--bd);padding:5px;text-align:center}tr.t td{background:var(--light);font-weight:bold}
+td.l{text-align:left}input,select{font:inherit;padding:6px;border:1px solid var(--bd);border-radius:6px;background:var(--card);color:var(--tx)}
+td input{width:54px;text-align:center;padding:4px}input.ot{background:#fce4d6;color:#000}
+.neg{color:var(--red);font-weight:bold}.pos{color:var(--grn);font-weight:bold}
+button.a{background:var(--blue);color:#fff;border:0;padding:7px 14px;border-radius:6px;cursor:pointer}
+button.d{background:none;border:0;color:var(--red);cursor:pointer;font-size:16px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;align-items:center}canvas{max-height:300px}
+.hide{display:none}
+</style></head><body>
+<header><h1>PRODUCTION TRACKER</h1><small>Daily · Hourly · Line-wise · Day-wise analysis</small></header>
+<div id="banner" class="hide"></div>
+<nav><button data-v="dash" class="on">Dashboard</button><button data-v="entry">Daily Entry</button><button data-v="setup">Setup</button><span class="sp"></span>
+<label>Date <input type="date" id="date"></label></nav>
+<main>
+<section id="dash"></section><section id="entry" class="hide"></section><section id="setup" class="hide"></section>
+</main>
+<script>
+// ===== 1) PASTE YOUR FIREBASE CONFIG HERE (Firebase Console > Project settings > Your apps > Web app) =====
+const FIREBASE_CONFIG = {
+  apiKey: "AIzaSyA5cXYBiFGV8EUjlv1NOTg8f0F32BmPxW4",
+  authDomain: "productio-c66f0.firebaseapp.com",
+  projectId: "productio-c66f0",
+  storageBucket: "productio-c66f0.firebasestorage.app",
+  messagingSenderId: "415899387834",
+  appId: "1:415899387834:web:b203aabb6c1d7e50797f83"
+};
+// ==========================================================================================================
+const WH = 8, HRS = 12, ORD = ['1st','2nd','3rd',...Array.from({length:9},(_,i)=>(i+4)+'th')];
+const live = !!FIREBASE_CONFIG.projectId;
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad = n => String(n).padStart(2,'0');
+const iso = d => d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const addD = (s,n) => { const [y,m,d] = s.split('-').map(Number); return iso(new Date(y,m-1,d+n)); };
+const fmt = s => s.slice(8)+'/'+s.slice(5,7);
+const num = v => v==null||v===''?0:Number(v)||0;
+const sid = (l,s) => (l+'_'+s).replace(/[^A-Za-z0-9-]/g,'_');
+const sum = a => a.reduce((x,y)=>x+y,0);
+const lossHtml = v => `<span class="${v<0?'neg':v>0?'pos':''}">${v.toLocaleString()}</span>`;
+
+// ---- storage adapter: Firestore when configured, otherwise browser localStorage (demo mode) ----
+const api = (() => {
+  if (live) {
+    firebase.initializeApp(FIREBASE_CONFIG); const d = firebase.firestore();
+    return { sub:(c,cb)=>d.collection(c).onSnapshot(s=>cb(s.docs.map(x=>({id:x.id,...x.data()})))),
+             set:(c,id,v)=>d.collection(c).doc(id).set(v), del:(c,id)=>d.collection(c).doc(id).delete() };
+  }
+  const subs = {}, get = c => JSON.parse(localStorage.getItem('pt_'+c)||'{}');
+  const emit = c => (subs[c]||[]).forEach(cb=>cb(Object.entries(get(c)).map(([id,v])=>({id,...v}))));
+  return { sub:(c,cb)=>{(subs[c]=subs[c]||[]).push(cb);emit(c);},
+    set:(c,id,v)=>{const o=get(c);o[id]=v;localStorage.setItem('pt_'+c,JSON.stringify(o));emit(c);return Promise.resolve();},
+    del:(c,id)=>{const o=get(c);delete o[id];localStorage.setItem('pt_'+c,JSON.stringify(o));emit(c);return Promise.resolve();} };
+})();
+if (!live) { const b=$('#banner'); b.classList.remove('hide'); b.textContent='Demo mode: data is saved only in this browser. Paste your Firebase config in index.html to save online and share with your team.'; }
+
+let styles = [], entries = {}, view = 'dash', charts = {};
+$('#date').value = iso(new Date());
+const D = () => $('#date').value;
+api.sub('styles', l => { styles = l.sort((a,b)=>a.line.localeCompare(b.line,undefined,{numeric:true})||a.style.localeCompare(b.style)); render(); });
+api.sub('entries', l => { entries = {}; l.forEach(e=>entries[e.id]=e); render(); });
+
+// ---- analytics ----
+const lines = () => [...new Set(styles.map(s=>s.line))];
+const ent = (date,s) => entries[date+'_'+sid(s.line,s.style)];
+const ht = s => Math.round(num(s.target)/WH);
+function dayRows(date){ return styles.map(s=>({s, e:ent(date,s)})).filter(r=>r.e); }
+function dayStat(date){ const r=dayRows(date); return {t:sum(r.map(x=>num(x.s.target))), o:sum(r.map(x=>sum((x.e.h||[]).map(num))))}; }
+function lineStat(date,line){ const r=dayRows(date).filter(x=>x.s.line===line); return {t:sum(r.map(x=>num(x.s.target))), o:sum(r.map(x=>sum((x.e.h||[]).map(num))))}; }
+function hourStat(date){ const r=dayRows(date); return Array.from({length:HRS},(_,i)=>({t:i<WH?sum(r.map(x=>ht(x.s))):0, o:sum(r.map(x=>num((x.e.h||[])[i])))})); }
+const pct = (o,t) => t>0 ? o/t : null;
+const pc = v => v==null?'-':(v*100).toFixed(1)+'%';
+
+function mkChart(id, cfg){ if(charts[id]) charts[id].destroy(); const c=$('#'+id); if(!c) return;
+  cfg.options = Object.assign({animation:false,responsive:true,plugins:{legend:{position:'bottom'}}},cfg.options||{});
+  charts[id] = new Chart(c, cfg); }
+
+// ---- views ----
+function renderDash(){
+  const d=D(), st=dayStat(d), ls=lines(), ach=pct(st.o,st.t);
+  const lr = ls.map(l=>({l, ...lineStat(d,l)})).map(x=>({...x,a:pct(x.o,x.t)}));
+  const withA = lr.filter(x=>x.a!=null);
+  const best = withA.length?withA.reduce((a,b)=>b.a>a.a?b:a):null, low = withA.length?withA.reduce((a,b)=>b.a<a.a?b:a):null;
+  const hs = hourStat(d);
+  const days = Array.from({length:14},(_,i)=>addD(d,i-13)).map(x=>({x,...dayStat(x)}));
+  const wk = Array.from({length:7},(_,i)=>addD(d,i-6));
+  $('#dash').innerHTML = `
+  <div class="cards">
+   <div class="k"><b>Daily Target</b><span>${st.t.toLocaleString()}</span></div>
+   <div class="k"><b>Total Output</b><span>${st.o.toLocaleString()}</span></div>
+   <div class="k"><b>Total Lost</b><span>${lossHtml(st.o-st.t)}</span></div>
+   <div class="k"><b>Achievement</b><span>${pc(ach)}</span></div>
+   <div class="k"><b>Best Line</b><span class="pos">${best?esc(best.l)+' '+pc(best.a):'-'}</span></div>
+   <div class="k"><b>Lowest Line</b><span class="neg">${low?esc(low.l)+' '+pc(low.a):'-'}</span></div></div>
+  <div class="g2"><div class="box"><h3>1. Line-wise performance</h3><table><tr><th>Line</th><th>Target</th><th>Output</th><th>Lost</th><th>Achieve %</th></tr>
+   ${lr.map(x=>`<tr><td><b>${esc(x.l)}</b></td><td>${x.t}</td><td>${x.o}</td><td>${lossHtml(x.o-x.t)}</td><td>${pc(x.a)}</td></tr>`).join('')}
+   <tr class="t"><td>TOTAL</td><td>${st.t}</td><td>${st.o}</td><td>${lossHtml(st.o-st.t)}</td><td>${pc(ach)}</td></tr></table></div>
+   <div class="box"><h3>Line-wise: Target vs Output</h3><canvas id="c1"></canvas></div></div>
+  <div class="g2"><div class="box"><h3>2. Hour-wise (all lines)</h3><table><tr><th>Hour</th><th>Target</th><th>Output</th><th>Variance</th></tr>
+   ${hs.map((h,i)=>`<tr><td><b>${ORD[i]}</b>${i>=WH?' (OT)':''}</td><td>${h.t}</td><td>${h.o}</td><td>${lossHtml(h.o-h.t)}</td></tr>`).join('')}</table>
+   <small style="color:var(--mu)">Overtime hours (9th–12th) carry no hourly target.</small></div>
+   <div class="box"><h3>Hour-wise: Output vs Hourly Target</h3><canvas id="c2"></canvas></div></div>
+  <div class="box"><h3>3. Day-wise trend (14 days)</h3><canvas id="c3"></canvas></div>
+  <div class="box"><h3>4. Line × Day achievement % (7 days)</h3><table><tr><th>Line</th>${wk.map(x=>`<th>${fmt(x)}</th>`).join('')}</tr>
+   ${ls.map(l=>`<tr><td><b>${esc(l)}</b></td>${wk.map(x=>{const s=lineStat(x,l),a=pct(s.o,s.t);
+     return a==null?'<td></td>':`<td style="background:hsl(${Math.min(a,1)*120},70%,70%);color:#000">${Math.round(a*100)}%</td>`}).join('')}</tr>`).join('')}</table></div>`;
+  mkChart('c1',{type:'bar',data:{labels:ls,datasets:[{label:'Target',data:lr.map(x=>x.t),backgroundColor:'#a6a6a6'},{label:'Output',data:lr.map(x=>x.o),backgroundColor:'#2e75b6'}]}});
+  mkChart('c2',{type:'bar',data:{labels:ORD,datasets:[{label:'Output',data:hs.map(h=>h.o),backgroundColor:'#2e75b6'},{type:'line',label:'Hourly Target',data:hs.map(h=>h.t),borderColor:'#c00000',pointRadius:2}]}});
+  mkChart('c3',{type:'line',data:{labels:days.map(x=>fmt(x.x)),datasets:[{label:'Target',data:days.map(x=>x.t),borderColor:'#7f7f7f'},{label:'Output',data:days.map(x=>x.o),borderColor:'#2e75b6'}]}});
+}
+
+function renderEntry(){
+  const d=D();
+  if(!styles.length){ $('#entry').innerHTML='<div class="box">Add lines and styles in <b>Setup</b> first.</div>'; return; }
+  $('#entry').innerHTML = `<div class="box"><h3>Hourly production for ${fmt(d)}/${d.slice(0,4)}. Type the output; it saves automatically.</h3>
+  <table><tr><th>Line</th><th>Style</th><th>Target</th><th>H/Target</th>${ORD.map((o,i)=>`<th>${o}${i>=WH?'<br>OT':''}</th>`).join('')}<th>Total</th><th>Lost</th></tr>
+  ${styles.map(s=>{const e=ent(d,s),h=(e&&e.h)||[],id=sid(s.line,s.style),t=sum(h.map(num));
+   return `<tr data-id="${id}"><td><b>${esc(s.line)}</b></td><td class="l">${esc(s.style)}</td><td>${num(s.target)}</td><td>${ht(s)}</td>
+   ${Array.from({length:HRS},(_,i)=>`<td><input type="number" min="0" class="${i>=WH?'ot':''}" data-i="${i}" value="${h[i]==null?'':h[i]}"></td>`).join('')}
+   <td class="tt"><b>${e?t:''}</b></td><td class="ll">${e?lossHtml(t-num(s.target)):''}</td></tr>`}).join('')}</table></div>`;
+  document.querySelectorAll('#entry tr[data-id]').forEach(tr=>{
+    tr.addEventListener('change',()=>{
+      const s=styles.find(x=>sid(x.line,x.style)===tr.dataset.id);
+      const h=[...tr.querySelectorAll('input')].map(i=>i.value===''?null:Math.max(0,Math.floor(Number(i.value))||0));
+      const rec={date:d,line:s.line,style:s.style,h};
+      entries[d+'_'+tr.dataset.id]={id:d+'_'+tr.dataset.id,...rec};
+      const t=sum(h.map(num)); tr.querySelector('.tt').innerHTML='<b>'+t+'</b>'; tr.querySelector('.ll').innerHTML=lossHtml(t-num(s.target));
+      api.set('entries',d+'_'+tr.dataset.id,rec);
+    });
+  });
+}
+
+function renderSetup(){
+  $('#setup').innerHTML = `<div class="box"><h3>Add line + style with daily target (H/Target = Target ÷ ${WH})</h3>
+  <div class="row"><input id="sl" placeholder="Line (e.g. C-08)" size="10"><input id="ss" placeholder="Style name" size="24"><input id="st" type="number" min="0" placeholder="Daily target" style="width:120px"><button class="a" id="add">Add / Update</button></div>
+  <table><tr><th>Line</th><th>Style</th><th>Daily Target</th><th>H/Target</th><th></th></tr>
+  ${styles.map(s=>`<tr><td><b>${esc(s.line)}</b></td><td class="l">${esc(s.style)}</td><td>${num(s.target)}</td><td>${ht(s)}</td><td><button class="d" data-del="${sid(s.line,s.style)}" title="Delete">✕</button></td></tr>`).join('')}</table>
+  <p style="color:var(--mu);font-size:12px">Tip: if two styles share one line target, give the full target to one style and 0 to the other so it is not counted twice.</p></div>`;
+  $('#add').onclick=()=>{const l=$('#sl').value.trim(),s=$('#ss').value.trim(),t=Math.max(0,Math.floor(Number($('#st').value))||0);
+    if(!l||!s){alert('Enter line and style.');return;} api.set('styles',sid(l,s),{line:l,style:s,target:t}); };
+  document.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{ if(confirm('Delete this style from Setup? (entries are kept)')) api.del('styles',b.dataset.del); });
+}
+
+function render(){
+  const a=document.activeElement; if(view==='entry' && a && a.tagName==='INPUT' && a.closest('#entry')) return;
+  if(view==='setup' && a && a.tagName==='INPUT') return;
+  ({dash:renderDash,entry:renderEntry,setup:renderSetup})[view]();
+}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
+  view=b.dataset.v; document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x===b));
+  ['dash','entry','setup'].forEach(v=>$('#'+v).classList.toggle('hide',v!==view)); render(); });
+$('#date').addEventListener('change',()=>{ document.activeElement.blur(); render(); });
+</script></body></html>
