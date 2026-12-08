@@ -260,7 +260,10 @@ if(live){
   $('#lshow').onclick=()=>{ const i=$('#lpw'); i.type=i.type==='password'?'text':'password'; };
   $('#lform').addEventListener('submit',async ev=>{ ev.preventDefault(); const b=$('#lbtn'),m=$('#lmsg'); m.textContent=''; b.disabled=true;
     try{ await auth.signInWithEmailAndPassword(LOGIN_EMAIL,$('#lpw').value); $('#lpw').value=''; }
-    catch(e){ m.textContent = e.code==='auth/network-request-failed'?'Network error. Check your internet.':e.code==='auth/too-many-requests'?'Too many attempts. Try again later.':e.code==='auth/operation-not-allowed'?'Email/Password sign-in is not enabled in Firebase.':'Wrong password.'; }
+    catch(e){ m.textContent = e.code==='auth/network-request-failed'?'Network error. Check your internet.':e.code==='auth/too-many-requests'?'Too many attempts. Try again later.':e.code==='auth/operation-not-allowed'?'Email/Password sign-in is not enabled in Firebase (Authentication > Sign-in method).':
+      (e.code==='auth/invalid-credential'||e.code==='auth/wrong-password'||e.code==='auth/user-not-found'||e.code==='auth/invalid-login-credentials')?'Wrong password, or the user '+LOGIN_EMAIL+' is not created in Firebase Authentication yet.':
+      e.code==='auth/operation-not-supported-in-this-environment'||e.code==='auth/unauthorized-domain'?'Open this app from http://localhost or your Firebase Hosting link, not by double-clicking the file. ('+e.code+')':
+      'Login error: '+(e.code||e.message); console.error(e); }
     b.disabled=false; });
   $('#lout').onclick=()=>auth.signOut().then(()=>location.reload());
 } else startSubs();
