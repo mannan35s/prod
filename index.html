@@ -1352,19 +1352,11 @@ function renderSetup(){
       if(!ls.includes(LINES_TAB)) LINES_TAB=ls[0];
       const curL=LINES_TAB;
       const curSS=stylesOf(curL,D());
-      const offAll=styles.filter(x=>!styleActive(x,D())&&x.line===curL);
       return `
       <div class="lnb-wrap">${ls.map(l=>`<button class="lnb ${l===curL?'on':''}" data-lnb="${esc(l)}">${esc(l)}</button>`).join('')}</div>
-      <div class="lha-stats" style="margin-bottom:14px">
-        <div class="lha-stat"><b>Target (${fmtD(D())})</b><span>${hasT(curL,D())||lt(curL,D())>0?lt(curL,D()).toLocaleString():'<span style="color:var(--red);font-weight:600">Not set</span>'} <button class="e" data-et="${esc(curL)}" title="Edit target">✎</button></span></div>
-        <div class="lha-stat"><b>Wk Hours</b><span>${lwh(curL)}h <button class="e" data-ew="${esc(curL)}" title="Edit working hours">✎</button></span></div>
-        <div class="lha-stat"><b>Supervisor</b><span>${esc(lsv(curL))||'<span style="color:#94a3b8">—</span>'}</span></div>
-        <div class="lha-stat"><b>H/Target</b><span>${ht(curL,D())}</span></div>
-      </div>
       <table><thead><tr><th>Style</th><th style="width:80px">Actions</th></tr></thead>
       <tbody>${curSS.length?curSS.map(s=>`<tr><td class="l">${esc(s.style)}</td><td><button class="e" data-es="${sid(s.line,s.style)}" title="Edit">✎</button><button class="d" data-del="${sid(s.line,s.style)}" title="Remove from ${fmtD(D())} onward">✕</button></td></tr>`).join(''):`<tr><td colspan="2" style="color:var(--mu);text-align:center;padding:14px">No style running on ${fmtD(D())} for ${esc(curL)}</td></tr>`}</tbody>
-      </table>
-      ${offAll.length?`<p class="tip" style="margin-top:12px">Saved styles for ${esc(curL)} not running on ${fmtD(D())} (＋ runs it on this date · 🗑 deletes it; you can also pick these from the Daily Entry dropdown):</p><div style="display:flex;flex-wrap:wrap;gap:8px">${offAll.map(x=>`<span style="display:inline-flex;align-items:center;gap:6px;background:#f1f5f9;border-radius:999px;padding:4px 6px 4px 12px;font-weight:600;color:#64748b">${esc(x.style)}<button class="e" data-sback="${sid(x.line,x.style)}" title="Run on ${fmtD(D())}">＋</button><button class="d" data-sdel="${sid(x.line,x.style)}" title="Delete saved style">🗑</button></span>`).join('')}</div>`:''}`;
+      </table>`;
     })()}
     </div>`}
   `;
