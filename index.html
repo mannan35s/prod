@@ -89,8 +89,8 @@ nav select:focus,nav input[type=date]:focus{border-color:var(--blue)}
 /* no up/down spinner arrows inside the hourly inputs */
 .entry-scroll input[type=number]{-moz-appearance:textfield;appearance:textfield}
 .entry-scroll input[type=number]::-webkit-outer-spin-button,.entry-scroll input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;appearance:none;margin:0;display:none}
-.entry-scroll td.fin{min-width:78px;font-weight:700;color:#166534;background:#ecfdf5;text-align:center}
-.entry-scroll thead th.fin{min-width:78px}
+.entry-scroll td.fin,#hourly-box td.fin{min-width:78px;font-weight:700;color:#166534;background:#ecfdf5;text-align:center}
+.entry-scroll thead th.fin,#hourly-box thead th.fin{min-width:78px}
 .ent-mode{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.ent-mode .rkmode{padding:6px 12px;font-size:12px}
 
 .rkrank{text-align:center;font-weight:800;padding:8px;font-size:12.5px;background:#86efac;color:#14532d;letter-spacing:.3px}
@@ -120,6 +120,7 @@ thead th{background:var(--navy);color:#fff;padding:9px 10px;font-weight:600;font
 tbody tr{border-bottom:1px solid var(--bd)}tbody tr:nth-child(even){background:#f8fafc}tbody tr:hover{background:var(--blue2)}
 td{padding:7px 10px;text-align:center;white-space:nowrap}td.l{text-align:left}
 tr.tot{background:#eef2ff!important}tr.tot td{font-weight:700;border-top:2px solid #818cf8}
+.grid-tbl{border:1px solid var(--bd)}.grid-tbl th,.grid-tbl td{border:1px solid var(--bd)}.grid-tbl thead th{border-color:rgba(255,255,255,.3)}.grid-tbl tr.tot td{border-color:#818cf8}
 .neg{color:var(--red);font-weight:600}.pos{color:var(--green);font-weight:600}.mu{color:#94a3b8;font-size:11px}
 .bdg{display:inline-block;padding:2px 8px;border-radius:20px;font-size:10.5px;font-weight:600}
 .bdg.gn{background:var(--green2);color:#065f46}.bdg.rd{background:var(--red2);color:#991b1b}.bdg.am{background:var(--amber2);color:#92400e}
@@ -714,9 +715,9 @@ function renderHourly(){
   const totHL=sumA(act.map(l=>{const lhr=lastNormalHrEntered(d,l),wh=lwh(l);return lhr>=0?Math.max(0,wh-(lhr+1)):0;}));
   $('#hourly').innerHTML=`
   <div class="box" id="hourly-box"><h3>Hourly Production &amp; Loss Per Hour<button class="dl-btn" id="hourly-dl" style="margin-left:10px">⬇ 4K</button></h3>
-    <table><thead><tr><th>Line</th><th>Style Name</th><th class="fin" style="border-left:2px solid #333">Finished</th><th>Daily Target</th><th>H/Target</th>${ORD.map(o=>`<th>${o}</th>`).join('')}<th>Total</th><th>${done?'Loss':'Target Balance'}</th><th style="white-space:nowrap;border-left:2px solid #333" title="Normal hours left in the shift">Hrs Left</th><th style="white-space:nowrap" title="Pieces needed every hour from now">Need Per Hour</th></tr></thead>
-    <tbody>${lhData.map(r=>`<tr><td class="l"><b>${esc(r.l)}</b></td><td class="l">${stylesOf(r.l,d).map(x=>esc(x.style)).join('<br>')||'<span class="mu">·</span>'}</td><td class="fin" style="border-left:2px solid #333">${r.s.o>0?r.s.o.toLocaleString():'-'}</td><td>${lt(r.l,d).toLocaleString()}</td><td>${ht(r.l,d)}</td>${r.hrs.map((x,i)=>hCell(x,r.l,i)).join('')}<td><b>${r.s.o.toLocaleString()}</b></td><td>${remC(r.s.o-r.s.t)}</td><td style="border-left:2px solid #333">${r.lhr>=0?r.hLeft:'<span class="mu">·</span>'}</td><td>${r.lhr>=0?(r.nph!=null?`<span class="nph">${r.nph}</span> Pieces`:'<b style="color:var(--green)">✓</b>'):'<span class="mu">·</span>'}</td></tr>`).join('')}
-    <tr class="tot"><td class="l">TOTAL</td><td></td><td class="fin" style="border-left:2px solid #333">${st.o.toLocaleString()}</td><td>${sumA(lhData.filter(r=>r.s.t>0).map(r=>lt(r.l,d))).toLocaleString()}</td><td>${sumA(lhData.filter(r=>r.s.t>0).map(r=>ht(r.l,d)))}</td>${totHrs.map((x,i)=>x.e?`<td><b>${x.o}</b><br><small class="${x.o-x.t<0?'neg':'pos'}">${x.o-x.t>0?'+':''}${x.o-x.t}</small></td>`:'<td class="mu">·</td>').join('')}<td><b>${st.o.toLocaleString()}</b></td><td>${remC(st.o-st.t)}</td><td style="border-left:2px solid #333">${totHL}</td><td>${totHL>0?`<span class="nph">${(totRem/totHL).toFixed(0)}</span> Pieces`:''}</td></tr>
+    <table class="grid-tbl"><thead><tr><th>Line</th><th>Style Name</th><th class="fin">Finished</th><th>Daily Target</th><th>H/Target</th>${ORD.map(o=>`<th>${o}</th>`).join('')}<th>Total</th><th>${done?'Loss':'Target Balance'}</th><th style="white-space:nowrap" title="Normal hours left in the shift">Hrs Left</th><th style="white-space:nowrap" title="Pieces needed every hour from now">Need Per Hour</th></tr></thead>
+    <tbody>${lhData.map(r=>{const ss=stylesOf(r.l,d);const finList=ss.length?ss.map(s=>{const e=ent(d,s),fo=e?rowTot(e):0;return fo>0?fo.toLocaleString():'-';}).join('<br>'):'<span class="mu">·</span>';return`<tr><td class="l"><b>${esc(r.l)}</b></td><td class="l">${ss.map(x=>esc(x.style)).join('<br>')||'<span class="mu">·</span>'}</td><td class="fin">${finList}</td><td>${lt(r.l,d).toLocaleString()}</td><td>${ht(r.l,d)}</td>${r.hrs.map((x,i)=>hCell(x,r.l,i)).join('')}<td><b>${r.s.o.toLocaleString()}</b></td><td>${remC(r.s.o-r.s.t)}</td><td>${r.lhr>=0?r.hLeft:'<span class="mu">·</span>'}</td><td>${r.lhr>=0?(r.nph!=null?`<span class="nph">${r.nph}</span> Pieces`:'<b style="color:var(--green)">✓</b>'):'<span class="mu">·</span>'}</td></tr>`;}).join('')}
+    <tr class="tot"><td class="l">TOTAL</td><td></td><td class="fin">${st.o.toLocaleString()}</td><td>${sumA(lhData.filter(r=>r.s.t>0).map(r=>lt(r.l,d))).toLocaleString()}</td><td>${sumA(lhData.filter(r=>r.s.t>0).map(r=>ht(r.l,d)))}</td>${totHrs.map((x,i)=>x.e?`<td><b>${x.o}</b><br><small class="${x.o-x.t<0?'neg':'pos'}">${x.o-x.t>0?'+':''}${x.o-x.t}</small></td>`:'<td class="mu">·</td>').join('')}<td><b>${st.o.toLocaleString()}</b></td><td>${remC(st.o-st.t)}</td><td>${totHL}</td><td>${totHL>0?`<span class="nph">${(totRem/totHL).toFixed(0)}</span> Pieces`:''}</td></tr>
     </tbody></table></div>
   `;
   const btn=$('#hourly-dl');if(btn) btn.onclick=downloadHourly4K;
