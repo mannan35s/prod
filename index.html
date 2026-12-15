@@ -359,6 +359,7 @@ tbody tr:nth-child(even){background:#f7f5ff}tbody tr:hover{background:var(--blue
 <aside id="drawer">
   <div class="dr-hd"><span>MENU</span><button id="menu-close" aria-label="Close">✕</button></div>
   <button class="nb on" data-v="dash">🏠 Dashboard</button>
+  <button class="nb" data-v="hourly">⏱️ Hourly Production</button>
   <button class="nb" data-v="lanalysis">📊 Line Analysis</button>
   <button class="nb" data-v="report">📋 Report</button>
   <button class="nb" data-v="entry">✍️ Daily Entry</button>
@@ -374,6 +375,7 @@ tbody tr:nth-child(even){background:#f7f5ff}tbody tr:hover{background:var(--blue
 </nav>
 <main>
   <section id="dash"></section>
+  <section id="hourly" class="hide"></section>
   <section id="lanalysis" class="hide"></section>
   <section id="report" class="hide"></section>
   <section id="entry" class="hide"></section>
@@ -432,7 +434,7 @@ let styles=[],lineDocs={},dayTargets={},svList=[],svTried=new Set(),entries={},v
 let SETUP_TAB=localStorage.getItem('pt_setuptab')||'factory';
 let LINES_TAB=localStorage.getItem('pt_linestab')||'';
 const SETUP_TABS={factory:'⚙️ Factory Settings',qsc:'⭐ Quick Shortcuts',sv:'🧑\u200d💼 Supervisors',lwsv:'🔗 Line-wise Supervisor',lines:'🏭 Add / Edit Lines & Styles'};
-const VIEW_LABELS={dash:'🏠 Dashboard',lanalysis:'📊 Line Analysis',report:'📋 Report',entry:'✍️ Daily Entry',ranking:'🏆 Ranking',setup:'⚙️ Settings'};
+const VIEW_LABELS={dash:'🏠 Dashboard',hourly:'⏱️ Hourly Production',lanalysis:'📊 Line Analysis',report:'📋 Report',entry:'✍️ Daily Entry',ranking:'🏆 Ranking',setup:'⚙️ Settings'};
 function pinnedViews(){try{return JSON.parse(localStorage.getItem('pt_pinned')||'[]');}catch(e){return [];}}
 function setPinnedViews(arr){localStorage.setItem('pt_pinned',JSON.stringify(arr));renderQSC();}
 function renderQSC(){
@@ -586,10 +588,6 @@ function renderDash(){
   const hs=hourStat(d);
   const days=Array.from({length:14},(_,i)=>addD(d,i-13)).map(x=>({x,...dayStat(x)}));
   const wk=Array.from({length:7},(_,i)=>addD(d,i-6));
-  const lhData=ls.map(l=>({l,hrs:Array.from({length:HRS},(_,i)=>lineHour(d,l,i)),s:lineStat(d,l)}));
-  const totHrs=Array.from({length:HRS},(_,i)=>({o:sumA(lhData.map(r=>r.hrs[i].o)),t:sumA(lhData.filter(r=>r.hrs[i].entered).map(r=>r.hrs[i].t)),e:lhData.some(r=>r.hrs[i].entered)}));
-  const hCell=(x,l,i)=>!x.entered?`<td class="mu">·</td>`:`<td><b>${x.o}</b>${i<lwh(l)?`<br><small class="${x.o-x.t<0?'neg':'pos'}">${x.o-x.t>0?'+':''}${x.o-x.t}</small>`:''}</td>`;
-  const remC=v=>`<span class="${v<0?'neg':v>0?'pos':''}">${v>0?'+':''}${v.toLocaleString()}</span>`;   // v = output - target: short = red "-n", over = green "+n"
   const dueCard=done
     ?`<div class="kpi rd"><b>Total Loss</b><span>${lh(st.o-st.t)}</span></div>`
     :`<div class="kpi am"><b>Total Due</b><span>${dueVal.toLocaleString()}</span></div>`;
@@ -609,11 +607,6 @@ function renderDash(){
       <tr class="tot"><td class="l">TOTAL</td><td>${st.t.toLocaleString()}</td><td>${st.o.toLocaleString()}</td><td>${lh(st.o-st.t)}</td><td>${achBdg(ach)}</td></tr></tbody></table></div>
     <div class="box"><h3>Line-wise: Target vs Output</h3><canvas id="c1"></canvas></div>
   </div>
-  <div class="box"><h3>Hourly Production &amp; Loss Per Hour</h3>
-    <table><thead><tr><th>Line</th><th>Style Name</th><th>Daily Target</th><th>H/Target</th>${ORD.map(o=>`<th>${o}</th>`).join('')}<th>Total</th><th>${done?'Loss':'Target Balance'}</th></tr></thead>
-    <tbody>${lhData.map(r=>`<tr><td class="l"><b>${esc(r.l)}</b></td><td class="l">${stylesOf(r.l,d).map(x=>esc(x.style)).join('<br>')||'<span class="mu">·</span>'}</td><td>${lt(r.l,d).toLocaleString()}</td><td>${ht(r.l,d)}</td>${r.hrs.map((x,i)=>hCell(x,r.l,i)).join('')}<td><b>${r.s.o.toLocaleString()}</b></td><td>${remC(r.s.o-r.s.t)}</td></tr>`).join('')}
-    <tr class="tot"><td class="l">TOTAL</td><td></td><td>${sumA(lhData.filter(r=>r.s.t>0).map(r=>lt(r.l,d))).toLocaleString()}</td><td>${sumA(lhData.filter(r=>r.s.t>0).map(r=>ht(r.l,d)))}</td>${totHrs.map((x,i)=>x.e?`<td><b>${x.o}</b><br><small class="${x.o-x.t<0?'neg':'pos'}">${x.o-x.t>0?'+':''}${x.o-x.t}</small></td>`:'<td class="mu">·</td>').join('')}<td><b>${st.o.toLocaleString()}</b></td><td>${remC(st.o-st.t)}</td></tr>
-    </tbody></table></div>
   <div class="g2">
     <div class="box"><h3>Hour-wise: Output vs Hourly Target</h3><canvas id="c2"></canvas></div>
     <div class="box"><h3>Day-wise Trend (14 Days)</h3><canvas id="c3"></canvas></div>
@@ -698,6 +691,51 @@ async function dashDl(box,btn){
     const a=document.createElement('a');a.href=URL.createObjectURL(blob);
     const slug=box?'_'+secName.replace(/[^A-Za-z0-9]+/g,'_').replace(/^_|_$/g,''):'_All';
     a.download='Jinlite_Dashboard_'+d+slug+'_4K.png';a.click();
+    setTimeout(()=>URL.revokeObjectURL(a.href),3000);
+  }catch(e){alert('Error: '+e.message);}
+  wrap.remove();btn.disabled=false;btn.textContent=old;
+}
+
+/* ---- Hourly Production (own tab) ---- */
+function renderHourly(){
+  const d=D(),ls=vis(),st=dayStat(d);
+  const done=allNormalDone(d,ls);
+  const lhData=ls.map(l=>({l,hrs:Array.from({length:HRS},(_,i)=>lineHour(d,l,i)),s:lineStat(d,l)}));
+  const totHrs=Array.from({length:HRS},(_,i)=>({o:sumA(lhData.map(r=>r.hrs[i].o)),t:sumA(lhData.filter(r=>r.hrs[i].entered).map(r=>r.hrs[i].t)),e:lhData.some(r=>r.hrs[i].entered)}));
+  const hCell=(x,l,i)=>!x.entered?`<td class="mu">·</td>`:`<td><b>${x.o}</b>${i<lwh(l)?`<br><small class="${x.o-x.t<0?'neg':'pos'}">${x.o-x.t>0?'+':''}${x.o-x.t}</small>`:''}</td>`;
+  const remC=v=>`<span class="${v<0?'neg':v>0?'pos':''}">${v>0?'+':''}${v.toLocaleString()}</span>`;   // v = output - target: short = red "-n", over = green "+n"
+  $('#hourly').innerHTML=`
+  <div class="box" id="hourly-box"><h3>Hourly Production &amp; Loss Per Hour<button class="dl-btn" id="hourly-dl" style="margin-left:10px">⬇ 4K</button></h3>
+    <table><thead><tr><th>Line</th><th>Style Name</th><th>Daily Target</th><th>H/Target</th>${ORD.map(o=>`<th>${o}</th>`).join('')}<th>Total</th><th>${done?'Loss':'Target Balance'}</th></tr></thead>
+    <tbody>${lhData.map(r=>`<tr><td class="l"><b>${esc(r.l)}</b></td><td class="l">${stylesOf(r.l,d).map(x=>esc(x.style)).join('<br>')||'<span class="mu">·</span>'}</td><td>${lt(r.l,d).toLocaleString()}</td><td>${ht(r.l,d)}</td>${r.hrs.map((x,i)=>hCell(x,r.l,i)).join('')}<td><b>${r.s.o.toLocaleString()}</b></td><td>${remC(r.s.o-r.s.t)}</td></tr>`).join('')}
+    <tr class="tot"><td class="l">TOTAL</td><td></td><td>${sumA(lhData.filter(r=>r.s.t>0).map(r=>lt(r.l,d))).toLocaleString()}</td><td>${sumA(lhData.filter(r=>r.s.t>0).map(r=>ht(r.l,d)))}</td>${totHrs.map((x,i)=>x.e?`<td><b>${x.o}</b><br><small class="${x.o-x.t<0?'neg':'pos'}">${x.o-x.t>0?'+':''}${x.o-x.t}</small></td>`:'<td class="mu">·</td>').join('')}<td><b>${st.o.toLocaleString()}</b></td><td>${remC(st.o-st.t)}</td></tr>
+    </tbody></table></div>
+  `;
+  const btn=$('#hourly-dl');if(btn) btn.onclick=downloadHourly4K;
+}
+async function downloadHourly4K(){
+  const btn=$('#hourly-dl'),box=$('#hourly-box'),tbl=box&&box.querySelector('table');
+  if(!btn||!tbl) return;
+  const old=btn.textContent;btn.disabled=true;btn.textContent='Generating 4K…';
+  const d=D();
+  const wrap=document.createElement('div');
+  wrap.style.cssText='position:fixed;left:-99999px;top:0;background:#fff;padding:28px;font-family:Inter,Arial,sans-serif;width:max-content';
+  wrap.innerHTML='<div style="text-align:center;font-size:19px;font-weight:800;color:#1e3a5f;text-transform:uppercase;letter-spacing:.3px;margin-bottom:4px">Garments Manufacture JINLITE Bangladesh Limited</div>'
+    +'<div style="position:relative;text-align:center;font-size:13px;font-weight:700;color:#1e3a5f;margin-bottom:14px">HOURLY PRODUCTION &amp; LOSS PER HOUR — '+fmtD(d)+floorSpan(0)+'</div>';
+  const c=tbl.cloneNode(true);
+  c.querySelectorAll('.mu').forEach(x=>{x.textContent='';});
+  wrap.appendChild(c);
+  document.body.appendChild(wrap);
+  try{
+    const w=wrap.offsetWidth,h=wrap.offsetHeight;
+    const mobile=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+    const maxArea=mobile?16e6:120e6,maxDim=16000;
+    const scale=Math.max(1,Math.min(3840/w,maxDim/h,Math.sqrt(maxArea/(w*h))));
+    const canvas=await html2canvas(wrap,{scale,useCORS:true,backgroundColor:'#ffffff',logging:false,windowWidth:w,windowHeight:h,scrollX:0,scrollY:0});
+    const blob=await new Promise(r=>canvas.toBlob(r,'image/png'));
+    if(!blob) throw new Error('Image too large for this device');
+    const a=document.createElement('a');a.href=URL.createObjectURL(blob);
+    a.download='Jinlite_Hourly_Production_Loss_'+d+'_4K.png';a.click();
     setTimeout(()=>URL.revokeObjectURL(a.href),3000);
   }catch(e){alert('Error: '+e.message);}
   wrap.remove();btn.disabled=false;btn.textContent=old;
@@ -1321,7 +1359,7 @@ function renderSetup(){
   <div class="box"><h3>Quick Shortcuts (Top Bar)</h3>
     <p class="tip">Tick the tabs you want as quick-jump buttons next to the page title at the top, so you can switch without opening the menu.</p>
     <div style="display:flex;flex-wrap:wrap;gap:10px">
-      ${['dash','lanalysis','report','entry','ranking'].map(v=>`<label class="qsclab"><input type="checkbox" data-qsc="${v}" ${pinnedViews().includes(v)?'checked':''}>${VIEW_LABELS[v]}</label>`).join('')}
+      ${['dash','hourly','lanalysis','report','entry','ranking'].map(v=>`<label class="qsclab"><input type="checkbox" data-qsc="${v}" ${pinnedViews().includes(v)?'checked':''}>${VIEW_LABELS[v]}</label>`).join('')}
     </div>
   </div>`}
   ${T!=='sv'?'':`
@@ -1484,7 +1522,7 @@ function render(force){
   // while typing, live updates must not wipe the field; but a date / line change always redraws the page
   if(!force&&view==='entry'&&a&&a.tagName==='INPUT'&&a.id!=='date'&&a.closest('#entry')){updTotals();return;}
   if(!force&&view==='setup'&&a&&a.tagName==='INPUT'&&a.id!=='date') return;
-  ({dash:renderDash,lanalysis:renderLHA,report:renderReport,entry:renderEntry,ranking:renderRanking,setup:renderSetup})[view]();
+  ({dash:renderDash,hourly:renderHourly,lanalysis:renderLHA,report:renderReport,entry:renderEntry,ranking:renderRanking,setup:renderSetup})[view]();
 }
 const closeMenu=()=>document.body.classList.remove('menu-open');
 $('#menu-btn').onclick=()=>document.body.classList.toggle('menu-open');
@@ -1497,7 +1535,7 @@ function switchView(v){
   $('#view-title').textContent=VIEW_LABELS[view];
   closeMenu();
   document.querySelectorAll('.nb').forEach(x=>x.classList.toggle('on',x.dataset.v===view));
-  ['dash','lanalysis','report','entry','ranking','setup'].forEach(vv=>$('#'+vv).classList.toggle('hide',vv!==view));
+  ['dash','hourly','lanalysis','report','entry','ranking','setup'].forEach(vv=>$('#'+vv).classList.toggle('hide',vv!==view));
   $('#lfw').classList.toggle('hide',view==='dash');
   renderQSC();
   render();
