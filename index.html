@@ -37,6 +37,55 @@ nav{background:#fff;border-bottom:2px solid var(--bd);padding:0 24px;display:fle
 nav .sp{flex:1}nav .nd{display:flex;align-items:center;gap:8px;padding:8px 0}nav .nd label{font-size:12px;font-weight:500;color:var(--mu)}
 nav select,nav input[type=date]{padding:6px 10px;border:1.5px solid var(--bd);border-radius:7px;font-family:inherit;font-size:13px;color:var(--tx);background:#f8fafc;outline:none}
 nav select:focus,nav input[type=date]:focus{border-color:var(--blue)}
+#qsc-wrap{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-left:12px}
+.qsc{border:1.5px solid var(--bd);background:#eef2f7;color:var(--navy);font-weight:600;font-size:11.5px;padding:6px 12px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.qsc:hover{background:var(--blue2);border-color:var(--blue);color:var(--blue)}
+.qsclab{display:flex;align-items:center;gap:6px;cursor:pointer;font-weight:600;font-size:13px;background:#f8fafc;border:1.5px solid var(--bd);border-radius:8px;padding:8px 12px}
+.qsclab input{width:16px;height:16px;cursor:pointer}
+/* RANKING */
+.rkmode{border:1.5px solid var(--bd);background:#f8fafc;padding:9px 18px;border-radius:8px;font-weight:700;cursor:pointer;color:var(--mu);font-size:13px}
+.rkmode.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.rktable{border-collapse:collapse;width:max-content;font-size:11.5px}
+.rktable th,.rktable td{border:1px solid var(--bd);padding:5px 8px;text-align:center;white-space:nowrap}
+.rktable thead tr:first-child th{padding:8px;font-size:12.5px;position:sticky;top:0}
+.rktable thead tr:nth-child(2) th{background:#eef2f7;color:var(--navy);font-size:10.5px;font-weight:700}
+.rktable tfoot .tot td{background:#eef2ff;font-weight:700;border-top:2px solid #818cf8}
+.rktable th.rk1,.rktable td.rk1{position:sticky;left:0;z-index:2;min-width:42px;width:42px}
+.rktable th.rk2,.rktable td.rk2{position:sticky;left:42px;z-index:2;min-width:66px;width:66px;box-shadow:2px 0 0 #94a3b8}
+.rktable td.rk1,.rktable td.rk2{background:#f1f5f9;font-weight:700;color:var(--navy)}
+.rktable thead th.rk1,.rktable thead th.rk2{z-index:4}
+.rktable td.lb,.rktable th.lb{border-left:2.5px solid #475569}
+.rktable tbody tr:hover td{filter:brightness(.97)}
+.ddm{position:absolute;right:0;top:100%;margin-top:6px;background:#fff;border:1px solid var(--bd);border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.15);min-width:260px;z-index:50;overflow:hidden}
+.ddm[hidden]{display:none}
+.ddm button{display:block;width:100%;text-align:left;padding:11px 16px;border:0;border-bottom:1px solid var(--bd);background:#fff;cursor:pointer;font-family:inherit;font-size:13px;font-weight:600;color:var(--tx)}
+.ddm button:last-child{border-bottom:0}.ddm button:hover{background:var(--blue2);color:var(--blue)}
+.entry-scroll table{border:2px solid #0f172a}
+.entry-scroll th,.entry-scroll td{border:1px solid #334155}
+.entry-scroll thead th{border-color:#0f172a}
+.entry-scroll tr.lstart td{border-top:2px solid #0f172a}
+.entry-scroll tfoot td{border-top:2px solid #0f172a}
+.entry-scroll tbody tr:last-child td{border-bottom:1px solid #cbd5e1}
+/* global 'tbody tr{border-bottom}' leaks through merged-look cells (their inner border is 0) */
+.entry-scroll tbody tr{border-bottom:0}
+/* dd/mm/yyyy date boxes: native <input type=date> stays (invisible, on top) so the picker + .value keep working; a styled box shows the formatted date */
+.dwrap{position:relative;display:inline-flex;align-items:center;vertical-align:middle}
+.dwrap>input[type=date]{position:absolute!important;inset:0;width:100%!important;height:100%!important;opacity:0;cursor:pointer;margin:0!important;padding:0!important;border:0!important}
+.dv{display:flex;align-items:center;justify-content:space-between;gap:10px;min-width:132px;padding:6px 10px;border:1.5px solid var(--bd);border-radius:7px;font-family:inherit;font-size:13px;color:var(--tx);background:#f8fafc;white-space:nowrap;line-height:1.3}
+.dv svg{width:15px;height:15px;flex:none}
+.dv.empty{color:var(--mu)}
+.dwrap:focus-within .dv{border-color:var(--blue)}
+.rpt-ctrl .dv{background:#fff;padding:7px 10px}.lha-ctrl .dv{padding:7px 10px}
+.dv.today,.dwrap:focus-within .dv.today{color:#15803d;font-weight:700;border-color:#16a34a;background:#f0fdf4}
+.entry-scroll table.nolost .lostc{display:none}
+/* no up/down spinner arrows inside the hourly inputs */
+.entry-scroll input[type=number]{-moz-appearance:textfield;appearance:textfield}
+.entry-scroll input[type=number]::-webkit-outer-spin-button,.entry-scroll input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;appearance:none;margin:0;display:none}
+.entry-scroll td.fin{min-width:78px;font-weight:700;color:#166534;background:#ecfdf5;text-align:center}
+.entry-scroll thead th.fin{min-width:78px}
+.ent-mode{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.ent-mode .rkmode{padding:6px 12px;font-size:12px}
+
+.rkrank{text-align:center;font-weight:800;padding:8px;font-size:12.5px;background:#86efac;color:#14532d;letter-spacing:.3px}
 #banner{background:#fff7ed;border-left:4px solid var(--amber);color:#92400e;padding:8px 24px;font-size:12px}
 #banner.hide{display:none}
 /* MAIN */
@@ -50,6 +99,11 @@ main{padding:20px 24px;max-width:1500px;margin:0 auto}section.hide{display:none}
 /* BOXES */
 .box{background:var(--card);border-radius:10px;padding:18px 20px;margin-bottom:18px;box-shadow:var(--sh);overflow-x:auto}
 .box h3{font-size:12px;font-weight:700;color:var(--navy);margin-bottom:14px;padding-bottom:9px;border-bottom:1.5px solid var(--bd);text-transform:uppercase;letter-spacing:.5px}
+.dl-btn{float:right;margin-top:-4px;padding:4px 10px;border:1px solid var(--bd);border-radius:6px;background:#fff;color:var(--navy);font:600 11px Inter,Arial,sans-serif;text-transform:none;letter-spacing:0;cursor:pointer}
+.dl-btn:hover{background:var(--blue);color:#fff;border-color:var(--blue)}
+.dl-btn:disabled{opacity:.6;cursor:wait}
+.dl-bar{display:flex;justify-content:flex-end;margin-bottom:14px}
+.dl-bar .dl-btn{float:none;margin:0;padding:8px 16px;font-size:12.5px;background:var(--blue);color:#fff;border-color:var(--blue)}
 .g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(400px,1fr));gap:18px;margin-bottom:18px}
 canvas{max-height:270px}
 /* TABLES */
@@ -64,7 +118,7 @@ tr.tot{background:#eef2ff!important}tr.tot td{font-weight:700;border-top:2px sol
 /* ENTRY */
 td input[type=number]{width:52px;padding:4px 2px;text-align:center;border:1.5px solid var(--bd);border-radius:5px;font-family:inherit;font-size:11.5px;background:#fff;outline:none}
 td input[type=number]:focus{border-color:var(--blue);box-shadow:0 0 0 2px rgba(37,99,235,.1)}
-td input.ot{background:#fff7ed;border-color:#fed7aa}td input.ot:focus{border-color:var(--amber)}
+td input.ot:focus{border-color:var(--amber)}
 td[rowspan]{background:var(--card)!important;vertical-align:middle}
 .ent-hdr{display:flex;align-items:center;padding:4px 0 14px}
 .ent-hdr .ec{flex:1;text-align:center;font-size:15px;font-weight:700;color:var(--navy);letter-spacing:.3px}
@@ -72,9 +126,14 @@ td[rowspan]{background:var(--card)!important;vertical-align:middle}
 /* Entry table scroll wrapper */
 .entry-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:6px}
 .entry-scroll table{font-size:11.5px;min-width:900px}
-.entry-scroll thead th{padding:7px 6px;font-size:10.5px}
+.entry-scroll thead th{padding:9px 6px;font-size:13px}
 .entry-scroll td{padding:5px 5px;white-space:nowrap}
 .entry-scroll td.l{white-space:nowrap;min-width:60px}
+.entry-scroll td.ve{vertical-align:bottom;padding-bottom:0}
+.entry-scroll .vsh{display:inline-block;transform:translateY(50%)}
+/* Fix: Line (sticky) cell with an even number of style rows was clipped by the next row's sticky cell; lift it above so the text shows fully, centered on the merged block */
+.entry-scroll td.sk1.ve{z-index:4;overflow:visible}
+.entry-scroll td.sk1.ve .vsh{position:relative;line-height:1.2}
 /* Sticky first columns in entry table */
 .entry-scroll td.sk1,
 .entry-scroll th.sk1{position:sticky;left:0;z-index:2;background:var(--card);min-width:60px}
@@ -87,7 +146,8 @@ td[rowspan]{background:var(--card)!important;vertical-align:middle}
 .entry-scroll tr:hover td.sk1,
 .entry-scroll tr:hover td.sk2{background:var(--blue2)}
 .entry-scroll tr.tot td.sk1,
-.entry-scroll tr.tot td.sk2{background:#eef2ff}
+.entry-scroll tr.tot td.sk2{background:var(--navy)!important;color:#fff}
+.entry-scroll tfoot tr.tot td{background:var(--navy)!important;color:#fff;font-size:13px;padding:8px 6px}
 /* Scroll hint shadow */
 .entry-scroll-wrap{position:relative}
 .entry-scroll-wrap::after{content:'';position:absolute;top:0;right:0;bottom:0;width:24px;background:linear-gradient(to right,transparent,rgba(0,0,0,.06));pointer-events:none;border-radius:0 6px 6px 0}
@@ -226,6 +286,33 @@ body.menu-open #drawer-ov{opacity:1;pointer-events:auto}
 .m-bar i{display:block;height:100%;border-radius:99px}
 .m-rmk{margin-top:8px;font-size:11px;color:#64748b;font-weight:600}
 .m-rmk .rmk{margin-top:3px;border:1px solid #cbd5e1;border-radius:6px;min-height:36px;padding:6px 8px;font-size:16px;color:#1e293b;font-weight:500;text-align:left;outline:none;white-space:pre-wrap;word-break:break-word}
+
+/* ===== THEME: soft violet dashboard (sidebar + rounded cards) ===== */
+:root{--navy:#5b4fb5;--blue:#7c6fd6;--blue2:#e6e2fc;--bg:#eeebfd;--bd:#e4dff8;--mu:#7a76a6;--tx:#2b2748;--sh:0 4px 18px rgba(98,84,190,.10)}
+body{background:var(--bg)}
+header{background:#fff;color:var(--navy);box-shadow:var(--sh)}
+.h-t h1{color:var(--navy)}.h-t small{color:var(--mu);opacity:1}
+.h-btn,.h-menu{background:var(--blue2);border:0;color:var(--navy)}
+.h-logo{padding:0;background:none}
+nav{background:transparent;border:0;box-shadow:none}
+#view-title{font-size:18px;letter-spacing:.6px;text-transform:uppercase;color:var(--navy)}
+nav select,nav input[type=date]{background:#fff;border:1.5px solid var(--bd);border-radius:20px;padding:7px 14px}
+#drawer{background:linear-gradient(180deg,#7468cf,#5b4fb5);box-shadow:none}
+.dr-hd{background:transparent;letter-spacing:1.5px;font-size:12px;opacity:.85;padding:22px 22px 10px}
+#drawer .nb{width:auto;margin:4px 14px;padding:12px 16px;border:0;border-radius:14px;color:#ebe8ff}
+#drawer .nb:hover{background:rgba(255,255,255,.14)}
+#drawer .nb.on{background:#fff;color:var(--navy);box-shadow:0 4px 12px rgba(0,0,0,.15)}
+.kpi,.box{border-radius:18px}
+.kpi{border-left:0;border-top:4px solid var(--blue)}
+.box h3{color:var(--navy)}
+thead th{background:var(--navy)}
+tbody tr:nth-child(even){background:#f7f5ff}tbody tr:hover{background:var(--blue2)}
+@media(min-width:1000px){
+  #drawer{transform:none;width:232px;z-index:20}
+  #menu-btn,#menu-close,#drawer-ov{display:none!important}
+  header,nav,main{margin-left:232px}
+  main{max-width:none;margin-right:0;padding:8px 28px 28px}
+}
 </style>
 </head>
 <body>
@@ -256,10 +343,12 @@ body.menu-open #drawer-ov{opacity:1;pointer-events:auto}
   <button class="nb" data-v="lanalysis">📊 Line Analysis</button>
   <button class="nb" data-v="report">📋 Report</button>
   <button class="nb" data-v="entry">✍️ Daily Entry</button>
+  <button class="nb" data-v="ranking">🏆 Ranking</button>
   <button class="nb" data-v="setup">⚙️ Settings</button>
 </aside>
 <nav>
   <span id="view-title">🏠 Dashboard</span>
+  <div id="qsc-wrap"></div>
   <span class="sp"></span>
   <div class="nd" id="lfw"><label>Line</label><select id="lf"></select></div>
   <div class="nd"><label>Date</label><input type="date" id="date"></div>
@@ -269,6 +358,7 @@ body.menu-open #drawer-ov{opacity:1;pointer-events:auto}
   <section id="lanalysis" class="hide"></section>
   <section id="report" class="hide"></section>
   <section id="entry" class="hide"></section>
+  <section id="ranking" class="hide"></section>
   <section id="setup" class="hide"></section>
 </main>
 <script>
@@ -290,6 +380,10 @@ const pad=n=>String(n).padStart(2,'0');
 const iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
 const addD=(s,n)=>{const[y,m,d]=s.split('-').map(Number);return iso(new Date(y,m-1,d+n));};
 const fmtD=s=>s.slice(8)+'/'+s.slice(5,7)+'/'+s.slice(0,4);
+const FLOOR_NAME='3rd Floor East Wing';   // printed on every downloadable image
+const floorTag='<div style="text-align:right;font-size:15px;font-weight:800;color:#c00000;margin:0 0 6px">'+FLOOR_NAME+'</div>';
+const floorTagR=r=>'<div style="text-align:right;font-size:15px;font-weight:800;color:#c00000;margin:-8px '+r+'px 6px 0">'+FLOOR_NAME+'</div>';
+const floorSpan=r=>'<span style="position:absolute;right:'+r+'px;top:-1px;font-size:15px;font-weight:800;color:#c00000;white-space:nowrap">'+FLOOR_NAME+'</span>';
 const fmtS=s=>s.slice(8)+'/'+s.slice(5,7);
 const num=v=>v==null||v===''?0:Number(v)||0;
 const sid=(l,s)=>(l+'_'+s).replace(/[^A-Za-z0-9-]/g,'_');
@@ -316,6 +410,14 @@ const api=(()=>{
 if(!live){const b=$('#banner');b.classList.remove('hide');b.textContent='Demo mode: data saved in this browser only. Paste your Firebase config to save online.';}
 
 let styles=[],lineDocs={},dayTargets={},svList=[],svTried=new Set(),entries={},view='dash',charts={},LF='ALL',started=false,inchargeName=localStorage.getItem('pt_incharge')||'';
+const VIEW_LABELS={dash:'🏠 Dashboard',lanalysis:'📊 Line Analysis',report:'📋 Report',entry:'✍️ Daily Entry',ranking:'🏆 Ranking',setup:'⚙️ Settings'};
+function pinnedViews(){try{return JSON.parse(localStorage.getItem('pt_pinned')||'[]');}catch(e){return [];}}
+function setPinnedViews(arr){localStorage.setItem('pt_pinned',JSON.stringify(arr));renderQSC();}
+function renderQSC(){
+  const w=$('#qsc-wrap');if(!w)return;
+  const pins=pinnedViews().filter(v=>v!=='setup'&&v!==view&&VIEW_LABELS[v]);
+  w.innerHTML=pins.map(v=>`<button class="qsc" data-navto="${v}">${VIEW_LABELS[v]}</button>`).join('');
+}
 $('#date').value=iso(new Date());
 const D=()=>$('#date').value;
 
@@ -350,7 +452,7 @@ function addStyleOn(l,st,date){
   if(adj) adj.to=''; else r.push({from:date,to:''});
   api.set('styles',sid(l,st),{line:l,style:st,ranges:r});
 }
-function endStyleFrom(sty,date){
+function endStyleFrom(sty,date,keep){
   const prev=addD(date,-1);
   const r=[];
   styleRanges(sty).forEach(x=>{
@@ -360,9 +462,39 @@ function endStyleFrom(sty,date){
     r.push({from:x.from,to:prev});                                   // keep up to yesterday
   });
   const hasEntries=Object.values(entries).some(e=>e.line===sty.line&&e.style===sty.style);
-  if(!r.length&&!hasEntries) api.del('styles',sid(sty.line,sty.style));
+  if(!r.length&&!hasEntries&&!keep) api.del('styles',sid(sty.line,sty.style));
   else api.set('styles',sid(sty.line,sty.style),{line:sty.line,style:sty.style,ranges:r});
 }
+/* Single-date add / remove (used by Daily Entry): affects ONLY the given date, other dates stay as they are. */
+function normRanges(r){
+  const a=r.map(x=>({from:x.from||'',to:x.to||''})).sort((x,y)=>x.from<y.from?-1:x.from>y.from?1:0);
+  const out=[];
+  a.forEach(x=>{
+    const last=out[out.length-1];
+    if(last&&(last.to===''||x.from<=addD(last.to,1))){ if(last.to!==''&&(x.to===''||x.to>last.to)) last.to=x.to; }
+    else out.push({...x});
+  });
+  return out;
+}
+function addStyleOnlyOn(l,st,date){
+  const ex=styles.find(x=>x.line===l&&x.style===st);
+  if(ex&&styleActive(ex,date)) return;
+  const r=ex?styleRanges(ex).map(x=>({...x})):[];
+  r.push({from:date,to:date});
+  api.set('styles',sid(l,st),{line:l,style:st,ranges:normRanges(r)});
+}
+function removeStyleOnlyOn(sty,date){
+  const prev=addD(date,-1),next=addD(date,1),r=[];
+  styleRanges(sty).forEach(x=>{
+    const covers=(!x.from||x.from<=date)&&(!x.to||date<=x.to);
+    if(!covers){r.push(x);return;}
+    if(!x.from||x.from<date) r.push({from:x.from,to:prev});   // days before this date
+    if(!x.to||x.to>date) r.push({from:next,to:x.to});          // days after this date
+  });
+  api.set('styles',sid(sty.line,sty.style),{line:sty.line,style:sty.style,ranges:normRanges(r)});
+}
+let ENTRY_SCOPE=(()=>{try{return localStorage.getItem('pt_entry_scope')==='onward'?'onward':'one';}catch(e){return 'one';}})();
+const addStyleScoped=(l,st,d)=>ENTRY_SCOPE==='one'?addStyleOnlyOn(l,st,d):addStyleOn(l,st,d);
 const lineDoc=l=>lineDocs[l]||{target:0,wh:8,sv:''};
 /* Daily target: strictly per date. A date with no saved target shows 0 until it is set,
    so one day's target can never leak into another day. */
@@ -400,6 +532,7 @@ function lastNormalHrEntered(date,l){
   for(let i=wh-1;i>=0;i--){if(r.some(e=>e.h&&e.h[i]!=null)) return i;}
   return -1;
 }
+const lineDone=(date,l)=>lastNormalHrEntered(date,l)>=lwh(l)-1;   // last normal hour (8th / 12th) has been entered
 function allNormalDone(date,list){
   list=list||vis();const act=list.filter(l=>active(date,l));
   if(!act.length) return false;
@@ -434,6 +567,7 @@ function renderDash(){
   const lhData=ls.map(l=>({l,hrs:Array.from({length:HRS},(_,i)=>lineHour(d,l,i)),s:lineStat(d,l)}));
   const totHrs=Array.from({length:HRS},(_,i)=>({o:sumA(lhData.map(r=>r.hrs[i].o)),t:sumA(lhData.filter(r=>r.hrs[i].entered).map(r=>r.hrs[i].t)),e:lhData.some(r=>r.hrs[i].entered)}));
   const hCell=(x,l,i)=>!x.entered?`<td class="mu">·</td>`:`<td><b>${x.o}</b>${i<lwh(l)?`<br><small class="${x.o-x.t<0?'neg':'pos'}">${x.o-x.t>0?'+':''}${x.o-x.t}</small>`:''}</td>`;
+  const remC=v=>`<span class="${v<0?'neg':v>0?'pos':''}">${v>0?'+':''}${v.toLocaleString()}</span>`;   // v = output - target: short = red "-n", over = green "+n"
   const dueCard=done
     ?`<div class="kpi rd"><b>Total Loss</b><span>${lh(st.o-st.t)}</span></div>`
     :`<div class="kpi am"><b>Total Due</b><span>${dueVal.toLocaleString()}</span></div>`;
@@ -454,9 +588,9 @@ function renderDash(){
     <div class="box"><h3>Line-wise: Target vs Output</h3><canvas id="c1"></canvas></div>
   </div>
   <div class="box"><h3>Hourly Production &amp; Loss Per Hour</h3>
-    <table><thead><tr><th>Line</th><th>H/Target</th>${ORD.map(o=>`<th>${o}</th>`).join('')}<th>Total</th><th>Lost</th></tr></thead>
-    <tbody>${lhData.map(r=>`<tr><td class="l"><b>${esc(r.l)}</b></td><td>${ht(r.l,d)}</td>${r.hrs.map((x,i)=>hCell(x,r.l,i)).join('')}<td><b>${r.s.o.toLocaleString()}</b></td><td>${lh(r.s.o-r.s.t)}</td></tr>`).join('')}
-    <tr class="tot"><td class="l">TOTAL</td><td>${sumA(lhData.filter(r=>r.s.t>0).map(r=>ht(r.l,d)))}</td>${totHrs.map((x,i)=>x.e?`<td><b>${x.o}</b><br><small class="${x.o-x.t<0?'neg':'pos'}">${x.o-x.t>0?'+':''}${x.o-x.t}</small></td>`:'<td class="mu">·</td>').join('')}<td><b>${st.o.toLocaleString()}</b></td><td>${lh(st.o-st.t)}</td></tr>
+    <table><thead><tr><th>Line</th><th>Style Name</th><th>Daily Target</th><th>H/Target</th>${ORD.map(o=>`<th>${o}</th>`).join('')}<th>Total</th><th>${done?'Loss':'Target Balance'}</th></tr></thead>
+    <tbody>${lhData.map(r=>`<tr><td class="l"><b>${esc(r.l)}</b></td><td class="l">${stylesOf(r.l,d).map(x=>esc(x.style)).join('<br>')||'<span class="mu">·</span>'}</td><td>${lt(r.l,d).toLocaleString()}</td><td>${ht(r.l,d)}</td>${r.hrs.map((x,i)=>hCell(x,r.l,i)).join('')}<td><b>${r.s.o.toLocaleString()}</b></td><td>${remC(r.s.o-r.s.t)}</td></tr>`).join('')}
+    <tr class="tot"><td class="l">TOTAL</td><td></td><td>${sumA(lhData.filter(r=>r.s.t>0).map(r=>lt(r.l,d))).toLocaleString()}</td><td>${sumA(lhData.filter(r=>r.s.t>0).map(r=>ht(r.l,d)))}</td>${totHrs.map((x,i)=>x.e?`<td><b>${x.o}</b><br><small class="${x.o-x.t<0?'neg':'pos'}">${x.o-x.t>0?'+':''}${x.o-x.t}</small></td>`:'<td class="mu">·</td>').join('')}<td><b>${st.o.toLocaleString()}</b></td><td>${remC(st.o-st.t)}</td></tr>
     </tbody></table></div>
   <div class="g2">
     <div class="box"><h3>Hour-wise: Output vs Hourly Target</h3><canvas id="c2"></canvas></div>
@@ -470,6 +604,81 @@ function renderDash(){
   mkChart('c1',{type:'bar',data:{labels:ls,datasets:[{label:'Target',data:lr.map(x=>x.t),backgroundColor:'#94a3b8',borderRadius:4},{label:'Output',data:lr.map(x=>x.o),backgroundColor:'#2563eb',borderRadius:4}]}});
   mkChart('c2',{type:'bar',data:{labels:ORD,datasets:[{label:'Output',data:hs.map(h=>h.o),backgroundColor:'#2563eb',borderRadius:3},{type:'line',label:'Hourly Target',data:hs.map(h=>h.t),borderColor:'#dc2626',pointRadius:3,borderWidth:2}]}});
   mkChart('c3',{type:'line',data:{labels:days.map(x=>fmtS(x.x)),datasets:[{label:'Target',data:days.map(x=>x.t),borderColor:'#94a3b8',borderWidth:2,pointRadius:3,tension:.3},{label:'Output',data:days.map(x=>x.o),borderColor:'#2563eb',borderWidth:2,pointRadius:3,tension:.3,fill:{target:'origin',above:'rgba(37,99,235,.06)'}}]}});
+  decorateDash();
+}
+
+/* ---- Dashboard 4K download (per section + all) ---- */
+function decorateDash(){
+  const dash=$('#dash');if(!dash) return;
+  dash.insertAdjacentHTML('afterbegin','<div class="dl-bar"><button class="dl-btn" onclick="dashDl(null,this)">⬇ Download All (4K)</button></div>');
+  dash.querySelectorAll('.box').forEach(b=>{
+    const h=b.querySelector('h3');
+    if(h) h.insertAdjacentHTML('beforeend','<button class="dl-btn" onclick="dashDl(this.closest(\'.box\'),this)">⬇ 4K</button>');
+  });
+}
+async function dashDl(box,btn){
+  const dash=$('#dash'),d=D();
+  const old=btn.textContent;btn.disabled=true;btn.textContent='Generating 4K…';
+  const els=box?[box]:[...dash.children].filter(e=>!e.classList.contains('dl-bar'));
+  const W=box?Math.max(box.scrollWidth,box.offsetWidth):Math.max(dash.scrollWidth,dash.offsetWidth);
+  const h3=box&&box.querySelector('h3');
+  const secName=h3?[...h3.childNodes].filter(n=>n.nodeType===3).map(n=>n.textContent).join('').trim():'Dashboard';
+  const wrap=document.createElement('div');
+  wrap.style.cssText='position:fixed;left:-99999px;top:0;background:#fff;padding:28px;box-sizing:content-box;font-family:Inter,Arial,sans-serif;width:'+W+'px';
+  const logoSrc=($('img.h-logo')||{}).src||'';
+  const inl=W>=900;   // wide enough to share the subtitle line with the floor name
+  wrap.innerHTML='<div style="position:relative;margin-bottom:16px;min-height:56px">'
+    +(logoSrc?'<img src="'+logoSrc+'" alt="Jinlite" style="position:absolute;left:0;top:0;height:56px;display:block">':'')
+    +'<div style="text-align:center;font-size:19px;font-weight:800;color:#1e3a5f;text-transform:uppercase;letter-spacing:.3px;margin-bottom:4px;padding-top:6px">Garments Manufacture JINLITE Bangladesh Limited</div>'
+    +'<div style="position:relative;text-align:center;font-size:13px;font-weight:700;color:#1e3a5f">'+(box?esc(secName).toUpperCase()+' — ':'PRODUCTION DASHBOARD — ')+fmtD(d)+(inl?floorSpan(20):'')+'</div></div>'+(inl?'':floorTagR(20));
+  wrap.classList.add('dash-xp');
+  const xs=document.createElement('style');
+  // plain 1px black borders on every cell (1px x export scale = thin line on the 4K image)
+  xs.textContent='.dash-xp table{border:1px solid #000!important}'
+    +'.dash-xp th,.dash-xp td{border:1px solid #000!important}'
+    +'.dash-xp tbody tr,.dash-xp tfoot tr{border:0!important}'
+    +'.dash-xp .box h3{border-bottom:1px solid #000!important}';
+  wrap.appendChild(xs);
+  const pend=[];   // [img, chartCanvas] — filled with hi-res data after scale is known
+  els.forEach(el=>{
+    const c=el.cloneNode(true);
+    c.querySelectorAll('.dl-btn,.dl-bar').forEach(x=>x.remove());
+    if(box){const t=c.querySelector('h3');if(t)t.remove();}   // single section: title is already in the image header
+    c.style.overflow='visible';
+    c.querySelectorAll('.mu').forEach(x=>{x.textContent='';});   // no "·" placeholders in the image
+    const src=el.querySelectorAll('canvas'),dst=c.querySelectorAll('canvas');
+    src.forEach((cv,i)=>{
+      const im=document.createElement('img');
+      im.style.cssText='display:block;width:'+cv.clientWidth+'px;height:'+cv.clientHeight+'px';
+      dst[i].replaceWith(im);pend.push([im,cv]);
+    });
+    wrap.appendChild(c);
+  });
+  document.body.appendChild(wrap);
+  try{
+    const w=wrap.offsetWidth,h=wrap.offsetHeight;
+    const mobile=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+    const maxArea=mobile?16e6:120e6,maxDim=16000;
+    const scale=Math.max(1,Math.min(3840/w,maxDim/h,Math.sqrt(maxArea/(w*h))));   // 4K = 3840px wide
+    const dpr=Math.min(5,Math.max(2,Math.ceil(scale)));
+    for(const [im,cv] of pend){
+      const ch=charts[cv.id];let url;
+      if(ch){
+        const o=ch.options.devicePixelRatio;
+        try{ch.options.devicePixelRatio=dpr;ch.resize();url=ch.toBase64Image('image/png',1);}
+        finally{ch.options.devicePixelRatio=o;ch.resize();}
+      }else url=cv.toDataURL('image/png');
+      im.src=url;try{await im.decode();}catch(_){}
+    }
+    const canvas=await html2canvas(wrap,{scale,useCORS:true,backgroundColor:'#ffffff',logging:false,windowWidth:w,windowHeight:h,scrollX:0,scrollY:0});
+    const blob=await new Promise(r=>canvas.toBlob(r,'image/png'));
+    if(!blob) throw new Error('Image too large for this device');
+    const a=document.createElement('a');a.href=URL.createObjectURL(blob);
+    const slug=box?'_'+secName.replace(/[^A-Za-z0-9]+/g,'_').replace(/^_|_$/g,''):'_All';
+    a.download='Jinlite_Dashboard_'+d+slug+'_4K.png';a.click();
+    setTimeout(()=>URL.revokeObjectURL(a.href),3000);
+  }catch(e){alert('Error: '+e.message);}
+  wrap.remove();btn.disabled=false;btn.textContent=old;
 }
 
 /* ---- Line Hourly Analysis ---- */
@@ -691,48 +900,86 @@ function buildLHA_All(d){
 }
 
 /* ---- Daily Entry ---- */
+let ENTRY_MODE=(()=>{try{return localStorage.getItem('pt_entry_mode')==='view'?'view':'edit';}catch(e){return 'edit';}})();
 function renderEntry(){
-  const d=D(),ls=lineNames();
+  const d=D(),ls=lineNames(),edit=ENTRY_MODE==='edit';
   if(!ls.length){$('#entry').innerHTML='<div class="box"><p style="color:var(--mu)">Add lines and styles in <b>Setup</b> first.</p></div>';return;}
   let rows='';
   ls.forEach(l=>{
-    const ss=stylesOf(l,d),n=ss.length,wh=lwh(l);
+    const ss=stylesOf(l,d),n=ss.length,wh=lwh(l),nr=n+(edit?1:0);
+    if(!nr) return;
     const lData=lineRows(d,l),lOut=sumA(lData.map(rowTot));
     const lhr=lastNormalHrEntered(d,l),hLeft=lhr>=0?Math.max(0,wh-(lhr+1)):wh,rem=Math.max(0,lt(l,d)-lOut);
     const nph=hLeft>0?(rem/hLeft).toFixed(0):null;
+    // Per-row cells that LOOK merged across the line's style-rows (border suppressed between them)
+    // instead of a literal rowspan: html2canvas paints rowspanned cells' background/content badly on 4K export.
+    const midIdx=Math.floor((nr-1)/2);
+    const vcell=(idx,content,cls,extraAttrs,alwaysCls)=>{
+      const top=idx===0,bot=idx===nr-1,mid=idx===midIdx;
+      const brd=(top?'':'border-top:0;')+(bot?'':'border-bottom:0;');
+      // cls/extraAttrs (the .lt/.ll/.lr/... hooks updTotals() live-updates) only go on the MIDDLE
+      // row of the block — otherwise updTotals() finds one of these per row and re-fills every
+      // row, which defeats the merged look below. Content is shown on the middle row too, so it
+      // reads as vertically centered across the merged group (no literal rowspan, which
+      // html2canvas paints badly on 4K export). alwaysCls is a plain styling class (e.g. sticky
+      // column) that every row of the block still needs.
+      const even=nr%2===0;
+      const cl=[alwaysCls,mid?cls:null,mid&&even?'ve':null].filter(Boolean).join(' ');
+      const ea=mid?((extraAttrs||'')+(even?' data-even="1"':'')):'';
+      return `<td${cl?` class="${cl}"`:''}${ea} style="background:var(--card);${brd}">${mid?(even?`<span class="vsh">${content}</span>`:content):''}</td>`;
+    };
+    const lineCellAt=idx=>vcell(idx,`<b>${esc(l)}</b>`,null,null,'sk1');
+    const tgtCellAt=idx=>vcell(idx,lt(l,d).toLocaleString());
+    const htCellAt=idx=>vcell(idx,ht(l,d));
+    const ltCellAt=idx=>vcell(idx,active(d,l)?`<b>${lOut}</b>`:'','lt',` data-l="${esc(l)}"`);
+    const llCellAt=idx=>vcell(idx,active(d,l)&&lineDone(d,l)?lh(lOut-lt(l,d)):'','ll',` data-l="${esc(l)}"`,'lostc');
+    const lrCellAt=idx=>vcell(idx,lhr>=0?`<b>${rem}</b>`:'','lr',` data-l="${esc(l)}"`);
+    const lhlCellAt=idx=>vcell(idx,lhr>=0?hLeft:'','lhl',` data-l="${esc(l)}"`);
+    const lnphCellAt=idx=>vcell(idx,lhr>=0?(nph!=null?`<span class="nph">${nph}</span> Pieces`:'<b style="color:var(--green)">✓</b>'):'','lnph',` data-l="${esc(l)}"`);
     ss.forEach((s,k)=>{
-      const e=ent(d,s),h=(e&&e.h)||[],rs=k===0?` rowspan="${n}"`:'' ;
-      rows+=`<tr data-id="${sid(s.line,s.style)}" data-l="${esc(l)}">`
-       +(k===0?`<td class="sk1"${rs}><b>${esc(l)}</b></td>`:'')
-       +`<td class="l sk2">${esc(s.style)}</td>`
-       +(k===0?`<td${rs}>${lt(l,d).toLocaleString()}</td><td${rs}>${ht(l,d)}</td>`:'')
-       +Array.from({length:HRS},(_,i)=>`<td><input type="number" min="0" class="${i>=wh?'ot':''}" data-i="${i}" value="${h[i]==null?'':h[i]}"></td>`).join('')
-       +(k===0
-         ?`<td${rs} class="lt" data-l="${esc(l)}">${active(d,l)?`<b>${lOut}</b>`:''}</td>`
-          +`<td${rs} class="ll" data-l="${esc(l)}">${active(d,l)?lh(lOut-lt(l,d)):''}</td>`
-          +`<td${rs} class="lr" data-l="${esc(l)}" style="background:#fefce8">${lhr>=0?`<b>${rem}</b>`:''}</td>`
-          +`<td${rs} class="lhl" data-l="${esc(l)}" style="background:#fefce8">${lhr>=0?hLeft:''}</td>`
-          +`<td${rs} class="lnph" data-l="${esc(l)}" style="background:#fefce8">${lhr>=0?(nph!=null?`<span class="nph">${nph}</span>/hr`:'<b style="color:var(--green)">✓</b>'):''}</td>`
-         :'')+'</tr>';
+      const e=ent(d,s),h=(e&&e.h)||[],first=k===0;
+      const fo=e?rowTot(e):0;
+      const finCell=`<td class="fin sfin" data-id="${sid(s.line,s.style)}">${fo>0?fo.toLocaleString():'-'}</td>`;
+      const styleCell=edit
+        ?`<td class="l sk2">${esc(s.style)} <button class="d" data-rmst="${sid(s.line,s.style)}" title="Remove from ${fmtD(d)} onward">✕</button></td>`
+        :`<td class="l sk2">${esc(s.style)}</td>`;
+      const hours=Array.from({length:HRS},(_,i)=>edit
+        ?`<td><input type="number" min="0" class="${i>=wh?'ot':''}" data-i="${i}" value="${h[i]==null?'':h[i]}"></td>`
+        :`<td class="${i>=wh?'otv':''}" style="text-align:center">${h[i]==null||h[i]===''?'':h[i]}</td>`).join('');
+      rows+=`<tr data-id="${sid(s.line,s.style)}" data-l="${esc(l)}"${first?' class="lstart"':''}>`
+        +lineCellAt(k)+styleCell+finCell+tgtCellAt(k)+htCellAt(k)+hours
+        +ltCellAt(k)+llCellAt(k)+lrCellAt(k)+lhlCellAt(k)+lnphCellAt(k)+'</tr>';
     });
+    if(edit){
+      const back=styles.filter(x=>x.line===l&&!styleActive(x,d)).map(x=>x.style).sort(nat).map(x=>`<option value="${esc(x)}">${esc(x)}</option>`).join('');
+      const addCell=`<td class="l sk2" style="min-width:200px"><select class="addsel" data-addl="${esc(l)}" style="max-width:190px;padding:4px 6px;border:1.5px dashed var(--bd);border-radius:6px;font-size:12px;background:#fff"><option value="">+ Add style…</option>${back}<option value="__new__">✏️ Type a new style…</option></select></td>`;
+      const idx=n,first=n===0;
+      rows+=`<tr class="addrow${first?' lstart':''}" data-l="${esc(l)}" style="background:#f8fafc">`
+        +lineCellAt(idx)+addCell+'<td class="fin"></td>'+tgtCellAt(idx)+htCellAt(idx)
+        +`<td colspan="${HRS}" style="color:var(--mu);font-size:11px;text-align:left">${first?'No style running on this date — add one':''}</td>`
+        +ltCellAt(idx)+llCellAt(idx)+lrCellAt(idx)+lhlCellAt(idx)+lnphCellAt(idx)+'</tr>';
+    }
   });
   const gc=()=>Array.from({length:HRS},(_,i)=>`<td id="g${i}"></td>`).join('');
+  const miss=ls.filter(l=>!(lt(l,d)>0));
   $('#entry').innerHTML=`
   <div class="box" style="overflow-x:visible;padding-bottom:0">
-    <div class="ent-hdr"><span></span><span class="ec">Hourly Production Data</span><span class="er">${fmtD(d)}</span></div>
-    ${(()=>{const miss=ls.filter(l=>!(lt(l,d)>0));return miss.length?`<div style="background:#fff7ed;border-left:4px solid var(--amber);color:#92400e;padding:8px 14px;border-radius:6px;margin-bottom:10px;font-size:12px;font-weight:600;display:flex;gap:10px;align-items:center;flex-wrap:wrap">⚠️ Target not set for ${fmtD(d)}: ${miss.map(esc).join(', ')}<button class="a" id="set-day-targets" style="padding:4px 12px">Set targets for ${fmtD(d)}</button></div>`:'';})()}
+    <div class="ent-hdr"><span class="ent-mode"><button class="rkmode${edit?' on':''}" data-emode="edit">✏️ Edit</button><button class="rkmode${edit?'':' on'}" data-emode="view">👁 View</button>${edit?'':'<button class="a" id="ent-dl" style="padding:7px 14px">⬇ Download 4K</button>'}</span><span class="ec">Hourly Production Data</span><span class="er">${fmtD(d)}</span></div>
+    ${edit?`<div class="tip" style="margin:0 0 10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span>Edit mode: type hourly pieces · pick a saved style from “+ Add style…” · ✕ removes a style.</span><label style="font-weight:700;color:var(--navy)">Add / remove applies to: <select id="ent-scope" style="padding:4px 8px;border:1.5px solid var(--bd);border-radius:6px;font-weight:700"><option value="one"${ENTRY_SCOPE==='one'?' selected':''}>Only ${fmtD(d)}</option><option value="onward"${ENTRY_SCOPE==='onward'?' selected':''}>${fmtD(d)} and all later dates</option></select></label></div>`:''}
+    ${miss.length?`<div style="background:#fff7ed;border-left:4px solid var(--amber);color:#92400e;padding:8px 14px;border-radius:6px;margin-bottom:10px;font-size:12px;font-weight:600;display:flex;gap:10px;align-items:center;flex-wrap:wrap">⚠️ Target not set for ${fmtD(d)}: ${miss.map(esc).join(', ')}${edit?`<button class="a" id="set-day-targets" style="padding:4px 12px">Set targets for ${fmtD(d)}</button>`:''}</div>`:''}
     <div class="entry-scroll-wrap"><div class="entry-scroll"><table>
       <thead><tr>
-        <th class="sk1">Line</th><th class="sk2">Style</th><th>Target</th><th>H/Target</th>
-        ${ORD.map((o,i)=>`<th style="${i>=8?'background:#78350f':''}">${o}</th>`).join('')}
-        <th>Total</th><th>Lost</th>
-        <th style="background:#92400e;white-space:nowrap" title="Pieces still needed to hit target">Remaining</th>
-        <th style="background:#92400e;white-space:nowrap" title="Normal hours left in the shift">Hrs Left</th>
-        <th style="background:#92400e;white-space:nowrap" title="Pieces per hour needed from now">Need/Hr</th>
+        <th class="sk1">Line</th><th class="sk2">Style</th><th class="fin" title="Pieces finished by this style on this date">Finished</th><th>Target</th><th>H/Target</th>
+        ${ORD.map((o,i)=>`<th>${o}</th>`).join('')}
+        <th>Total</th><th class="lostc" title="Shown after the 8-hour (normal shift) production is entered">Lost</th>
+        <th style="white-space:nowrap" title="Pieces still needed to hit target">Remaining</th>
+        <th style="white-space:nowrap" title="Normal hours left in the shift">Hrs Left</th>
+        <th style="white-space:nowrap" title="Pieces needed every hour from now">Need Per Hour</th>
       </tr></thead>
       <tbody>${rows}</tbody>
-      <tfoot><tr class="tot"><td class="sk1" colspan="2">GRAND TOTAL</td><td id="gT"></td><td id="gH"></td>${gc()}<td id="gS"></td><td id="gL"></td><td id="gR" style="background:#fefce8"></td><td id="gHL" style="background:#fefce8"></td><td id="gNPH" style="background:#fefce8"></td></tr></tfoot>
+      <tfoot><tr class="tot"><td class="sk1" colspan="2">GRAND TOTAL</td><td id="gF" class="fin"></td><td id="gT"></td><td id="gH"></td>${gc()}<td id="gS"></td><td id="gL" class="lostc"></td><td id="gR"></td><td id="gHL"></td><td id="gNPH"></td></tr></tfoot>
     </table></div></div>
+    ${edit?`<div style="padding:12px 0 14px"><button class="a" id="ent-newline">➕ Add new line</button></div>`:'<div style="height:14px"></div>'}
   </div>`;
   updTotals();
   const sb=$('#set-day-targets');
@@ -745,32 +992,122 @@ function renderEntry(){
     }
   };
 }
+function entryAddStyleName(l,v){
+  v=(v||'').trim();const d=D();
+  if(!v) return;
+  const ex=styles.find(x=>x.line===l&&x.style===v);
+  if(ex&&styleActive(ex,d)){alert('"'+v+'" is already running on '+l+' for '+fmtD(d)+'.');return;}
+  addStyleScoped(l,v,d);
+}
+$('#entry').addEventListener('change',ev=>{
+  if(ev.target.id==='ent-scope'){ENTRY_SCOPE=ev.target.value==='onward'?'onward':'one';try{localStorage.setItem('pt_entry_scope',ENTRY_SCOPE);}catch(e){}return;}
+});
+$('#entry').addEventListener('change',ev=>{
+  const sel=ev.target.closest&&ev.target.closest('.addsel');if(!sel) return;
+  const l=sel.dataset.addl;let v=sel.value;sel.value='';
+  if(!v) return;
+  if(v==='__new__'){v=(prompt('New style name for line '+l+':')||'').trim();if(!v) return;}
+  entryAddStyleName(l,v);
+});
+async function downloadEntry4K(){
+  const btn=$('#ent-dl'),tbl=document.querySelector('#entry .entry-scroll table');
+  if(!btn||!tbl) return;
+  const old=btn.textContent;btn.disabled=true;btn.textContent='Generating 4K…';
+  const d=D();
+  const wrap=document.createElement('div');
+  wrap.style.cssText='position:fixed;left:-99999px;top:0;background:#fff;padding:28px;font-family:Inter,Arial,sans-serif;width:max-content';
+  wrap.innerHTML='<div style="text-align:center;font-size:19px;font-weight:800;color:#1e3a5f;text-transform:uppercase;letter-spacing:.3px;margin-bottom:4px">Garments Manufacture JINLITE Bangladesh Limited</div>'
+    +'<div style="position:relative;text-align:center;font-size:13px;font-weight:700;color:#1e3a5f;margin-bottom:14px">HOURLY PRODUCTION DATA — '+fmtD(d)+floorSpan(0)+'</div><div class="entry-scroll" style="overflow:visible"></div>';
+  const c=tbl.cloneNode(true);
+  c.querySelectorAll('.sk1,.sk2,th').forEach(e=>{e.style.position='static';});
+  wrap.querySelector('.entry-scroll').appendChild(c);
+  // Export-only thin borders: image is scaled ~3-4x, so keep every border 1px and light
+  wrap.classList.add('xp-thin');
+  const st=document.createElement('style');
+  // colors + the few 2px edges only; widths of merged cells (inline border-top/bottom:0) stay untouched
+  st.textContent='.xp-thin .entry-scroll table{border-width:1px!important;border-color:#1e3a5f!important}'
+    +'.xp-thin .entry-scroll th,.xp-thin .entry-scroll td{border-color:#b6c2d1!important}'
+    +'.xp-thin .entry-scroll thead th{border-color:rgba(255,255,255,.28)!important}'
+    +'.xp-thin .entry-scroll tr.lstart td{border-top-width:1px!important;border-top-color:#64748b!important}'
+    +'.xp-thin .entry-scroll tfoot td{border-top-width:1px!important;border-color:rgba(255,255,255,.28)!important}';
+  wrap.appendChild(st);
+  document.body.appendChild(wrap);
+  try{
+    const w=wrap.offsetWidth,h=wrap.offsetHeight;
+    const mobile=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+    const maxArea=mobile?16e6:120e6,maxDim=16000;
+    const scale=Math.max(1,Math.min(3840/w,maxDim/h,Math.sqrt(maxArea/(w*h))));   // 4K = 3840px wide
+    const canvas=await html2canvas(wrap,{scale,useCORS:true,backgroundColor:'#ffffff',logging:false,windowWidth:w,windowHeight:h,scrollX:0,scrollY:0});
+    const blob=await new Promise(r=>canvas.toBlob(r,'image/png'));
+    if(!blob) throw new Error('Image too large for this device');
+    const a=document.createElement('a');a.href=URL.createObjectURL(blob);
+    a.download='Jinlite_Hourly_Production_'+d+'_4K.png';a.click();
+    setTimeout(()=>URL.revokeObjectURL(a.href),3000);
+  }catch(e){alert('Error: '+e.message);}
+  wrap.remove();btn.disabled=false;btn.textContent=old;
+}
+$('#entry').addEventListener('click',ev=>{
+  if(ev.target.closest('#ent-dl')){downloadEntry4K();return;}
+  const m=ev.target.closest('[data-emode]');
+  if(m){ENTRY_MODE=m.dataset.emode==='view'?'view':'edit';try{localStorage.setItem('pt_entry_mode',ENTRY_MODE);}catch(e){}renderEntry();return;}
+  const rm=ev.target.closest('[data-rmst]');
+  if(rm){
+    const d=D(),sty=styles.find(x=>sid(x.line,x.style)===rm.dataset.rmst);if(!sty) return;
+    const key=d+'_'+rm.dataset.rmst,e=entries[key],has=e&&(e.h||[]).some(v=>num(v)>0);
+    const one=ENTRY_SCOPE==='one';
+    if(!confirm('Remove style "'+sty.style+'" ('+sty.line+') from '+fmtD(d)+(one?' only?\nOther dates are not changed.':' onward?\nEarlier dates keep this style and its production.')+(has?'\n\n⚠ Production already entered for this style on '+fmtD(d)+' will be deleted.':''))) return;
+    if(e){api.del('entries',key);delete entries[key];}
+    if(ENTRY_SCOPE==='one') removeStyleOnlyOn(sty,d); else endStyleFrom(sty,d,true);   // style stays saved for the line either way
+    return;
+  }
+  if(ev.target.closest('#ent-newline')){
+    const d=D();
+    const l=(prompt('New line name (e.g. C-15):')||'').trim();if(!l) return;
+    if(lineNames().includes(l)){alert('Line '+l+' already exists — use "+ Add style" under it.');return;}
+    const st=(prompt('Style name for '+l+':')||'').trim();if(!st) return;
+    const tv=prompt('Target for '+l+' on '+fmtD(d)+':');
+    if(tv===null||tv.trim()===''||isNaN(Number(tv))){alert('Enter a number for the target.');return;}
+    const wh=parseInt(prompt('Normal working hours — 8 or 12:','8'))===12?12:8;
+    api.set('lines',lsid(l),{line:l,target:0,wh,sv:''});
+    setDayTarget(l,d,tv);
+    addStyleScoped(l,st,d);
+  }
+});
 
 function updTotals(){
+  const setC=(c,h)=>{c.innerHTML=(c.dataset.even&&h)?`<span class="vsh">${h}</span>`:h;};
   if(view!=='entry'||!$('#gT')) return;
   const d=D(),ls=lineNames(),act=ls.filter(l=>active(d,l));
-  document.querySelectorAll('#entry .lt').forEach(c=>{const l=c.dataset.l,o=sumA(lineRows(d,l).map(rowTot));c.innerHTML=active(d,l)?`<b>${o}</b>`:''});
-  document.querySelectorAll('#entry .ll').forEach(c=>{const l=c.dataset.l,s=lineStat(d,l);c.innerHTML=active(d,l)?lh(s.o-s.t):'';});
-  document.querySelectorAll('#entry .lr').forEach(c=>{const l=c.dataset.l,s=lineStat(d,l),lhr=lastNormalHrEntered(d,l),rem=Math.max(0,lt(l,d)-s.o);c.innerHTML=lhr>=0?`<b>${rem}</b>`:''});
-  document.querySelectorAll('#entry .lhl').forEach(c=>{const l=c.dataset.l,lhr=lastNormalHrEntered(d,l),wh=lwh(l),hLeft=lhr>=0?Math.max(0,wh-(lhr+1)):wh;c.innerHTML=lhr>=0?hLeft:''});
+  // Lost column stays hidden until at least one running line has entered its last normal hour (8th / 12th)
+  const entTbl=document.querySelector('#entry .entry-scroll table');
+  if(entTbl) entTbl.classList.toggle('nolost',!act.some(l=>lineDone(d,l)));
+  document.querySelectorAll('#entry .lt').forEach(c=>{const l=c.dataset.l,o=sumA(lineRows(d,l).map(rowTot));setC(c,active(d,l)?`<b>${o}</b>`:'');});
+  document.querySelectorAll('#entry .ll').forEach(c=>{const l=c.dataset.l,s=lineStat(d,l);setC(c,active(d,l)&&lineDone(d,l)?lh(s.o-s.t):'');});
+  document.querySelectorAll('#entry .lr').forEach(c=>{const l=c.dataset.l,s=lineStat(d,l),lhr=lastNormalHrEntered(d,l),rem=Math.max(0,lt(l,d)-s.o);setC(c,lhr>=0?`<b>${rem}</b>`:'');});
+  document.querySelectorAll('#entry .lhl').forEach(c=>{const l=c.dataset.l,lhr=lastNormalHrEntered(d,l),wh=lwh(l),hLeft=lhr>=0?Math.max(0,wh-(lhr+1)):wh;setC(c,lhr>=0?String(hLeft):'');});
   document.querySelectorAll('#entry .lnph').forEach(c=>{
     const l=c.dataset.l,s=lineStat(d,l),lhr=lastNormalHrEntered(d,l),wh=lwh(l);
     const hLeft=lhr>=0?Math.max(0,wh-(lhr+1)):0,rem=Math.max(0,lt(l,d)-s.o);
-    c.innerHTML=lhr>=0?(hLeft>0?`<span class="nph">${(rem/hLeft).toFixed(0)}</span>/hr`:'<b style="color:var(--green)">✓</b>'):'';
+    setC(c,lhr>=0?(hLeft>0?`<span class="nph">${(rem/hLeft).toFixed(0)}</span> Pieces`:'<b style="color:var(--green)">✓</b>'):'');
+  });
+  document.querySelectorAll('#entry .sfin').forEach(c=>{
+    const sy=styles.find(x=>sid(x.line,x.style)===c.dataset.id),e=sy&&ent(d,sy),o=e?rowTot(e):0;
+    c.textContent=o>0?o.toLocaleString():'-';
   });
   const st=dayStat(d,ls),hs=hourStat(d,ls);
+  if($('#gF')) $('#gF').textContent=st.o.toLocaleString();
   if($('#gT')){$('#gT').textContent=st.t.toLocaleString();$('#gH').textContent=sumA(act.map(l=>ht(l,d)));}
   hs.forEach((h,i)=>{const g=$('#g'+i);if(g)g.textContent=h.o||'';});
-  if($('#gS')){$('#gS').innerHTML=`<b>${st.o.toLocaleString()}</b>`;$('#gL').innerHTML=lh(st.o-st.t);}
+  if($('#gS')){$('#gS').innerHTML=`<b>${st.o.toLocaleString()}</b>`;$('#gL').innerHTML=(act.length&&act.every(l=>lineDone(d,l)))?lh(st.o-st.t):'';}
   const totRem=sumA(act.map(l=>Math.max(0,lt(l,d)-lineStat(d,l).o)));
   const totHL=sumA(act.map(l=>{const lhr=lastNormalHrEntered(d,l),wh=lwh(l);return lhr>=0?Math.max(0,wh-(lhr+1)):0;}));
-  if($('#gR')){$('#gR').innerHTML=`<b>${totRem}</b>`;$('#gHL').textContent=totHL;$('#gNPH').innerHTML=totHL>0?`<span class="nph">${(totRem/totHL).toFixed(0)}</span>/hr`:'';}
+  if($('#gR')){$('#gR').innerHTML=`<b>${totRem}</b>`;$('#gHL').textContent=totHL;$('#gNPH').innerHTML=totHL>0?`<span class="nph">${(totRem/totHL).toFixed(0)}</span> Pieces`:'';}
 }
 
 $('#entry').addEventListener('change',ev=>{
   const tr=ev.target.closest('tr[data-id]');if(!tr) return;
   const d=D(),s=styles.find(x=>sid(x.line,x.style)===tr.dataset.id);if(!s) return;
-  const h=[...tr.querySelectorAll('input')].map(i=>i.value===''?null:Math.max(0,Math.floor(Number(i.value))||0));
+  const h=[...tr.querySelectorAll('input[data-i]')].map(i=>i.value===''?null:Math.max(0,Math.floor(Number(i.value))||0));
   const id=d+'_'+tr.dataset.id,rec={date:d,line:s.line,style:s.style,h};
   entries[id]={id,...rec};updTotals();api.set('entries',id,rec);
 });
@@ -781,6 +1118,187 @@ $('#entry').addEventListener('keydown',ev=>{
   if(nx){ev.preventDefault();nx.focus();nx.select();}
 });
 
+/* ---- Ranking (Day / Month / Year) ---- */
+const MONTH_NAMES=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const ORD_WORDS=['FIRST','SECOND','THIRD','FOURTH','FIFTH','SIXTH','SEVENTH','EIGHTH','NINTH','TENTH','ELEVENTH','TWELFTH','THIRTEENTH','FOURTEENTH','FIFTEENTH'];
+const ordWord=n=>ORD_WORDS[n-1]||(n+'TH');
+const daysInMonth=ym=>{const[y,m]=ym.split('-').map(Number);return new Date(y,m,0).getDate();};
+const monthDates=ym=>Array.from({length:daysInMonth(ym)},(_,i)=>ym+'-'+pad(i+1));
+const yearMonths=y=>Array.from({length:12},(_,i)=>y+'-'+pad(i+1));
+function rowLineStat(row,l){
+  if(row.isDay) return lineStat(row.key,l);
+  let t=0,o=0;monthDates(row.key).forEach(d=>{const s=lineStat(d,l);t+=s.t;o+=s.o;});return{t,o};
+}
+function rowAllStat(row,list){
+  if(row.isDay) return dayStat(row.key,list);
+  let t=0,o=0;monthDates(row.key).forEach(d=>{const s=dayStat(d,list);t+=s.t;o+=s.o;});return{t,o};
+}
+function totalLineStat(rows,l){let t=0,o=0;rows.forEach(r=>{const s=rowLineStat(r,l);t+=s.t;o+=s.o;});return{t,o};}
+function totalAllStat(rows,list){let t=0,o=0;rows.forEach(r=>{const s=rowAllStat(r,list);t+=s.t;o+=s.o;});return{t,o};}
+let RK_MODE='day',RK_DAY=null,RK_MONTH=null,RK_YEAR=null;
+function rkInit(){if(!RK_DAY)RK_DAY=D();if(!RK_MONTH)RK_MONTH=D().slice(0,7);if(!RK_YEAR)RK_YEAR=Number(D().slice(0,4));}
+function rkRows(){
+  if(RK_MODE==='day') return[{label:fmtD(RK_DAY),key:RK_DAY,isDay:true}];
+  if(RK_MODE==='month') return monthDates(RK_MONTH).map((d,i)=>({label:pad(i+1)+' '+MONTH_NAMES[Number(RK_MONTH.slice(5,7))-1],key:d,isDay:true}));
+  return yearMonths(RK_YEAR).map((ym,i)=>({label:MONTH_NAMES[i],key:ym,isDay:false}));
+}
+let RK_LAYOUT='v';
+function rkBigTable(ls,rows,rankOf){return RK_LAYOUT==='v'?rkBigTableV(ls,rows):rkBigTableWide(ls,rows,rankOf);}
+// Vertical layout: one narrow table, each line stacked under the other (no sideways scrolling)
+function rkBigTableV(ls,rows){
+  const colHLabel=RK_MODE==='year'?'Month':RK_MODE==='month'?'Date':'Day';
+  const cell=(t,o)=>{const bal=o-t,rate=pct(o,t);
+    return `<td>${t?t.toLocaleString():'-'}</td><td>${o?o.toLocaleString():(t?0:'-')}</td><td class="${bal<0?'neg':bal>0?'pos':''}">${t||o?bal.toLocaleString():'-'}</td><td>${rate==null?'-':pc(rate)}</td>`;};
+  const colHd=`<tr style="background:#eef2f7;color:var(--navy);font-weight:700;font-size:11px"><td>${colHLabel}</td><td>Target</td><td>Achieve</td><td>Balance</td><td>Rate</td></tr>`;
+  const section=(title,hdBg,bodyBg,items,totT,totO)=>{
+    const body=items.length?items.map(it=>`<tr style="background:${bodyBg}"><td style="font-weight:700">${esc(it.label)}</td>${cell(it.t,it.o)}</tr>`).join('')
+      :`<tr><td colspan="5" style="padding:8px;color:var(--mu)">No data</td></tr>`;
+    return `<tr><td colspan="5" style="background:${hdBg};color:#fff;font-weight:800;font-size:13px;padding:8px;letter-spacing:.3px">${esc(title)}</td></tr>${colHd}${body}`
+      +`<tr class="tot"><td style="background:#eef2ff;font-weight:800;border-top:2px solid #818cf8">TOTAL</td>${cell(totT,totO).replace(/<td/g,'<td style="background:#eef2ff;font-weight:800;border-top:2px solid #818cf8"').replace(/<td style="background:#eef2ff;font-weight:800;border-top:2px solid #818cf8" class="([^"]*)"/g,'<td class="$1" style="background:#eef2ff;font-weight:800;border-top:2px solid #818cf8"')}</tr>`
+      +`<tr><td colspan="5" style="border:0;padding:5px"></td></tr>`;
+  };
+  let html='';
+  ls.forEach((l,i)=>{
+    const items=rows.map(r=>({label:r.label,...rowLineStat(r,l)})).filter(it=>!RK_HIDE||it.t||it.o);
+    const tot=totalLineStat(rows,l);
+    html+=section(l,i%2===0?'#166534':'#92400e',i%2===0?'#eafbf0':'#fffaeb',items,tot.t,tot.o);
+  });
+  const allItems=rows.map(r=>({label:r.label,...rowAllStat(r,ls)})).filter(it=>!RK_HIDE||it.t||it.o);
+  const at=totalAllStat(rows,ls);
+  html+=section('TOTAL','#1e3a5f','#f1f5f9',allItems,at.t,at.o);
+  return `<div style="overflow-x:auto"><table class="rktable rkv" style="width:460px;max-width:100%;margin:0 auto;font-size:12.5px;table-layout:fixed"><tbody>${html}</tbody></table></div>`;
+}
+let RK_HIDE=true;
+function rkBigTableWide(ls,rows,rankOf){
+  const blockBg=i=>i%2===0?'#eafbf0':'#fffaeb';
+  const blockHd=i=>i%2===0?'#166534':'#92400e';
+  const colHLabel=RK_MODE==='year'?'Month':RK_MODE==='month'?'Date':'Day';
+  const shown=RK_HIDE?rows.filter(r=>ls.some(l=>{const s=rowLineStat(r,l);return s.t||s.o;})):rows;
+  // S.R + Date appear ONCE (sticky, left); each line only has Target/Achieve/Balance/Rate
+  const head1=`<th colspan="2" class="rk1" style="background:var(--navy);color:#fff">${RK_MODE==='year'?RK_YEAR:RK_MONTH}</th>`
+    +ls.map((l,i)=>`<th colspan="4" class="lb" style="background:${blockHd(i)};color:#fff">${esc(l)}</th>`).join('')
+    +`<th colspan="4" class="lb" style="background:var(--navy);color:#fff">TOTAL</th>`;
+  const head2=`<th class="rk1" style="background:#eef2f7">S.R</th><th class="rk2" style="background:#eef2f7">${colHLabel}</th>`
+    +ls.map(()=>`<th class="lb">Target</th><th>Achieve</th><th>Balance</th><th>Rate</th>`).join('')
+    +`<th class="lb">Target</th><th>Achieve</th><th>Balance</th><th>Rate</th>`;
+  const bodyRows=shown.map((r,ri)=>{
+    const lineCells=ls.map((l,li)=>{
+      const s=rowLineStat(r,l),bal=s.o-s.t,rate=pct(s.o,s.t),bg=blockBg(li);
+      return `<td class="lb" style="background:${bg}">${s.t?s.t.toLocaleString():'-'}</td>`
+        +`<td style="background:${bg}">${s.o?s.o.toLocaleString():(s.t?0:'-')}</td>`
+        +`<td style="background:${bg}" class="${bal<0?'neg':bal>0?'pos':''}">${s.t||s.o?bal.toLocaleString():'-'}</td>`
+        +`<td style="background:${bg}">${rate==null?'-':pc(rate)}</td>`;
+    }).join('');
+    const a=rowAllStat(r,ls),ab=a.o-a.t,ar=pct(a.o,a.t);
+    const allCells=`<td class="lb">${a.t?a.t.toLocaleString():'-'}</td><td>${a.o?a.o.toLocaleString():(a.t?0:'-')}</td><td class="${ab<0?'neg':ab>0?'pos':''}">${a.t||a.o?ab.toLocaleString():'-'}</td><td>${ar==null?'-':pc(ar)}</td>`;
+    return `<tr><td class="rk1">${ri+1}</td><td class="rk2">${esc(r.label)}</td>${lineCells}${allCells}</tr>`;
+  }).join('')||`<tr><td colspan="${2+ls.length*4+4}" style="padding:18px;color:var(--mu)">No data for this period</td></tr>`;
+  const totCells=ls.map(l=>{
+    const tot=totalLineStat(rows,l),tb=tot.o-tot.t,tr=pct(tot.o,tot.t);
+    return `<td class="lb">${tot.t.toLocaleString()}</td><td>${tot.o.toLocaleString()}</td><td class="${tb<0?'neg':'pos'}">${tb.toLocaleString()}</td><td>${tr==null?'-':pc(tr)}</td>`;
+  }).join('');
+  const at=totalAllStat(rows,ls),atb=at.o-at.t,atr=pct(at.o,at.t);
+  const allTotCells=`<td class="lb">${at.t.toLocaleString()}</td><td>${at.o.toLocaleString()}</td><td class="${atb<0?'neg':'pos'}">${atb.toLocaleString()}</td><td>${atr==null?'-':pc(atr)}</td>`;
+  const rankCells=`<td colspan="2" class="rkrank rk1" style="background:#86efac">RANK</td>`
+    +ls.map(l=>`<td colspan="4" class="rkrank lb">${rankOf[l]} {${ordWord(rankOf[l])}}</td>`).join('')
+    +`<td colspan="4" class="rkrank lb" style="background:#fde68a;color:#78350f">TOTAL</td>`;
+  return `<div style="overflow-x:auto"><table class="rktable">
+    <thead><tr>${head1}</tr><tr>${head2}</tr></thead>
+    <tbody>${bodyRows}</tbody>
+    <tfoot><tr class="tot"><td colspan="2" class="rk1" style="background:#eef2ff">TOTAL</td>${totCells}${allTotCells}</tr></tfoot>
+  </table></div>`;
+}
+document.addEventListener('click',()=>{const m=document.querySelector('#rkmenu');if(m)m.hidden=true;});
+async function downloadRk(kind){
+  const menu=$('#rkmenu');if(menu) menu.hidden=true;
+  const btn=$('#rkdl');if(!btn) return;
+  const old=btn.textContent;btn.disabled=true;btn.textContent='Generating 4K…';
+  const isDay=RK_MODE==='day',vert=RK_LAYOUT==='v'&&!isDay;
+  const modeLabel={day:'Day-wise',month:'Month-wise',year:'Year-wise'}[RK_MODE];
+  const period=isDay?fmtD(RK_DAY):RK_MODE==='month'?RK_MONTH:RK_YEAR;
+  const wantTable=!isDay&&(kind==='both'||kind==='table');
+  const wantRank=kind==='both'||kind==='rank'||isDay;
+  const wrap=document.createElement('div');
+  wrap.style.cssText='position:fixed;left:-99999px;top:0;background:#fff;padding:28px;font-family:Inter,Arial,sans-serif;width:'+(wantTable?(vert?'540px':'max-content'):'820px');
+  const co='<div style="text-align:center;font-size:19px;font-weight:800;color:#1e3a5f;text-transform:uppercase;letter-spacing:.3px;margin-bottom:6px">Garments Manufacture JINLITE Bangladesh Limited</div>';
+  const sub=t=>`<div style="text-align:center;font-size:13px;font-weight:700;color:#1e3a5f;margin-bottom:14px">${t}</div>`;
+  const flat=el=>{el.removeAttribute('id');
+    el.style.boxShadow='none';el.style.overflow='visible';
+    el.querySelectorAll('div').forEach(e=>{e.style.overflow='visible';});
+    el.querySelectorAll('.rk1,.rk2,th').forEach(e=>{e.style.position='static';e.style.boxShadow='none';});
+    return el;};
+  if(kind==='table'&&wantTable){
+    const rc=flat($('#rk-card').cloneNode(true));
+    const rh=rc.querySelector('.rk-co'),rs=rh&&rh.nextElementSibling;
+    if(rs) rs.insertAdjacentHTML('afterend',floorTag); else rc.insertAdjacentHTML('afterbegin',floorTag);
+    wrap.appendChild(rc);
+  }else{
+    wrap.insertAdjacentHTML('beforeend',co+sub(wantTable?'':(modeLabel.toUpperCase()+' RANKING — '+period))+floorTag);
+    if(wantRank){const sm=flat($('#rk-sum').cloneNode(true));sm.style.padding='0';sm.style.margin='0 0 20px';wrap.appendChild(sm);}
+    if(wantTable){const c=flat($('#rk-card').cloneNode(true));const h=c.querySelector('.rk-co');if(h)h.remove();wrap.appendChild(c);}
+  }
+  document.body.appendChild(wrap);
+  try{
+    const w=wrap.offsetWidth,h=wrap.offsetHeight;
+    const mobile=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+    const maxArea=mobile?16e6:120e6,maxDim=16000;
+    // target: 4K (3840px wide); lowered only if the browser's canvas limit would be exceeded
+    const scale=Math.max(1,Math.min(3840/w,maxDim/h,Math.sqrt(maxArea/(w*h))));
+    const canvas=await html2canvas(wrap,{scale,useCORS:true,backgroundColor:'#ffffff',logging:false,windowWidth:w,windowHeight:h,scrollX:0,scrollY:0});
+    const blob=await new Promise(r=>canvas.toBlob(r,'image/png'));
+    if(!blob) throw new Error('Image too large for this device');
+    const nm={both:'Ranking_and_Table',rank:'Ranking',table:'Table'}[isDay&&kind!=='rank'?'rank':kind];
+    const a=document.createElement('a');a.href=URL.createObjectURL(blob);
+    a.download=`Jinlite_${period}_${nm}_4K.png`;a.click();
+    setTimeout(()=>URL.revokeObjectURL(a.href),3000);
+  }catch(e){alert('Error: '+e.message);}
+  wrap.remove();btn.disabled=false;btn.textContent=old;
+}
+function renderRanking(){
+  rkInit();
+  const ls=vis(),rows=rkRows();
+  const totals=ls.map(l=>({l,...totalLineStat(rows,l)})).map(x=>({...x,a:pct(x.o,x.t)}));
+  const ranked=[...totals].sort((a,b)=>{if(a.a==null&&b.a==null)return 0;if(a.a==null)return 1;if(b.a==null)return -1;return b.a-a.a;});
+  const rankOf={};ranked.forEach((x,i)=>rankOf[x.l]=i+1);
+  const modeLabel={day:'Day-wise',month:'Month-wise',year:'Year-wise'};
+  const modeBtns=['day','month','year'].map(m=>`<button class="rkmode${RK_MODE===m?' on':''}" data-rkmode="${m}">${modeLabel[m]}</button>`).join('');
+  const picker=RK_MODE==='day'?`<input type="date" id="rkday" value="${RK_DAY}">`
+    :RK_MODE==='month'?`<input type="month" id="rkmonth" value="${RK_MONTH}">`
+    :`<input type="number" id="rkyear" value="${RK_YEAR}" style="width:90px" min="2000" max="2100">`;
+  const periodTitle=RK_MODE==='day'?fmtD(RK_DAY):RK_MODE==='month'?RK_MONTH:RK_YEAR;
+  const summaryTable=`<div class="box" id="rk-sum"><h3>Ranking Summary</h3>
+    <table><thead><tr><th>Rank</th><th>Line</th><th>Target</th><th>Achieve</th><th>Balance</th><th>Rate</th></tr></thead>
+    <tbody>${ranked.map((x,i)=>`<tr><td><b>${i+1}</b></td><td class="l"><b>${esc(x.l)}</b></td><td>${x.t.toLocaleString()}</td><td>${x.o.toLocaleString()}</td><td>${lh(x.o-x.t)}</td><td>${achBdg(x.a)}</td></tr>`).join('')}</tbody></table>
+  </div>`;
+  $('#ranking').innerHTML=`
+  <div class="box" style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;overflow:visible">
+    <div style="display:flex;gap:8px">${modeBtns}</div>
+    <div>${picker}</div>
+    ${RK_MODE==='day'?'':`<div style="display:flex;gap:8px"><button class="rkmode${RK_LAYOUT==='v'?' on':''}" data-rklay="v">Vertical</button><button class="rkmode${RK_LAYOUT==='h'?' on':''}" data-rklay="h">Wide</button></div>
+    <label class="qsclab"><input type="checkbox" id="rkhide" ${RK_HIDE?'checked':''}> Hide empty days</label>`}
+    <div style="margin-left:auto;position:relative">
+      <button class="a" id="rkdl">📷 Download 4K ▾</button>
+      <div id="rkmenu" class="ddm" hidden>
+        ${RK_MODE==='day'?'':`<button data-dl="both">📊 Ranking + Table (together)</button><button data-dl="table">📋 Table only</button>`}
+        <button data-dl="rank">🏆 Ranking only</button>
+      </div>
+    </div>
+  </div>
+  ${summaryTable}
+  ${RK_MODE==='day'?'':`<div class="box"><div id="rk-card" style="background:#fff"><h3 class="rk-co" style="font-size:14px;text-align:center;margin-bottom:6px;border-bottom:0">Garments Manufacture JINLITE Bangladesh Limited</h3><div style="text-align:center;font-size:12px;font-weight:700;color:var(--navy);margin-bottom:12px">${modeLabel[RK_MODE].toUpperCase()} LINE-WISE TARGET VS ACHIEVEMENT &amp; RANKING — ${esc(String(periodTitle))}</div>${rkBigTable(ls,rows,rankOf)}</div></div>`}
+  `;
+  document.querySelectorAll('[data-rklay]').forEach(b=>b.onclick=()=>{RK_LAYOUT=b.dataset.rklay;renderRanking();});
+  if($('#rkhide')) $('#rkhide').onchange=()=>{RK_HIDE=$('#rkhide').checked;renderRanking();};
+  if($('#rkdl')){
+    $('#rkdl').onclick=e=>{e.stopPropagation();$('#rkmenu').hidden=!$('#rkmenu').hidden;};
+    document.querySelectorAll('#rkmenu [data-dl]').forEach(b=>b.onclick=e=>{e.stopPropagation();downloadRk(b.dataset.dl);});
+  }
+  if($('#rkday')) $('#rkday').onchange=()=>{RK_DAY=$('#rkday').value;renderRanking();};
+  if($('#rkmonth')) $('#rkmonth').onchange=()=>{RK_MONTH=$('#rkmonth').value;renderRanking();};
+  if($('#rkyear')) $('#rkyear').onchange=()=>{RK_YEAR=Number($('#rkyear').value)||RK_YEAR;renderRanking();};
+  document.querySelectorAll('[data-rkmode]').forEach(b=>b.onclick=()=>{RK_MODE=b.dataset.rkmode;renderRanking();});
+}
+
 /* ---- Setup ---- */
 function renderSetup(){
   const ls=lineNames();
@@ -789,6 +1307,12 @@ function renderSetup(){
     <div class="sf" style="margin-bottom:16px;padding-bottom:14px;border-bottom:1.5px solid var(--bd)">
       <div class="fi"><label>In-charge Name (Global)</label><input id="sincharge" placeholder="e.g. Parnesh Talukdar" size="26" value="${esc(inchargeName)}"></div>
       <div class="fi"><label>&nbsp;</label><button class="a" id="sincharge-save">Save</button></div>
+    </div>
+  </div>
+  <div class="box"><h3>Quick Shortcuts (Top Bar)</h3>
+    <p class="tip">Tick the tabs you want as quick-jump buttons next to the page title at the top, so you can switch without opening the menu.</p>
+    <div style="display:flex;flex-wrap:wrap;gap:10px">
+      ${['dash','lanalysis','report','entry','ranking'].map(v=>`<label class="qsclab"><input type="checkbox" data-qsc="${v}" ${pinnedViews().includes(v)?'checked':''}>${VIEW_LABELS[v]}</label>`).join('')}
     </div>
   </div>
   <div class="box"><h3>Supervisors</h3>
@@ -811,6 +1335,7 @@ function renderSetup(){
       <div class="fi"><label>Target for ${fmtD(D())}</label><input id="st" type="number" min="0" placeholder="Pieces" style="width:120px"></div>
       <div class="fi"><label>Working Hours</label><select id="swh"><option value="8">8 hrs (normal)</option><option value="12">12 hrs</option></select></div>
       <div class="fi"><label>&nbsp;</label><button class="a" id="sadd">Add / Update</button></div>
+      <div class="fi"><label>&nbsp;</label><button class="a" id="ssave" style="background:#475569" title="Save this style under the line without running it on any date">💾 Save to line only</button></div>
     </div>
     <p class="tip">Multiple styles can share one line's target. Targets are saved per date (the date selected at the top): set a new target every day and earlier dates keep their own. Leave target empty to keep the existing one. Working hours = normal (non-OT) hours for this line; used for H/Target and Remaining calculations.</p>
     <table><thead><tr><th>Line</th><th>Target (${fmtD(D())})</th><th>Wk Hours</th><th>Supervisor</th><th>H/Target</th><th>Style</th><th style="width:80px">Actions</th></tr></thead>
@@ -823,7 +1348,7 @@ function renderSetup(){
       +`<td class="l">${esc(s.style)}</td>`
       +`<td><button class="e" data-es="${sid(s.line,s.style)}" title="Edit">✎</button><button class="d" data-del="${sid(s.line,s.style)}" title="Remove from ${fmtD(D())} onward">✕</button></td></tr>`).join('');}).join('')}
     </tbody></table>
-    ${(()=>{const off=styles.filter(x=>!styleActive(x,D()));return off.length?`<p class="tip" style="margin-top:12px">Not running on ${fmtD(D())} (click + to run it on this date):</p><div style="display:flex;flex-wrap:wrap;gap:8px">${off.map(x=>`<span style="display:inline-flex;align-items:center;gap:6px;background:#f1f5f9;border-radius:999px;padding:4px 6px 4px 12px;font-weight:600;color:#64748b">${esc(x.line)} · ${esc(x.style)}<button class="e" data-sback="${sid(x.line,x.style)}" title="Run on ${fmtD(D())}">＋</button></span>`).join('')}</div>`:'';})()}
+    ${(()=>{const off=styles.filter(x=>!styleActive(x,D()));return off.length?`<p class="tip" style="margin-top:12px">Saved styles not running on ${fmtD(D())} (＋ runs it on this date · 🗑 deletes it; you can also pick these from the Daily Entry dropdown):</p><div style="display:flex;flex-wrap:wrap;gap:8px">${off.map(x=>`<span style="display:inline-flex;align-items:center;gap:6px;background:#f1f5f9;border-radius:999px;padding:4px 6px 4px 12px;font-weight:600;color:#64748b">${esc(x.line)} · ${esc(x.style)}<button class="e" data-sback="${sid(x.line,x.style)}" title="Run on ${fmtD(D())}">＋</button><button class="d" data-sdel="${sid(x.line,x.style)}" title="Delete saved style">🗑</button></span>`).join('')}</div>`:'';})()}
     </div>`;
   $('#sadd').onclick=()=>{
     const l=$('#sl').value.trim(),s=$('#ss').value.trim(),tv=$('#st').value,wv=parseInt($('#swh').value)||8,svv=($('#ssv')?$('#ssv').value.trim():'');
@@ -833,6 +1358,19 @@ function renderSetup(){
     if(tv!=='') setDayTarget(l,D(),tv);
     addStyleOn(l,s,D());
   };
+  if($('#ssave')) $('#ssave').onclick=()=>{
+    const l=$('#sl').value.trim(),st=$('#ss').value.trim(),wv=parseInt($('#swh').value)||8,svv=($('#ssv')?$('#ssv').value.trim():'');
+    if(!l||!st){alert('Enter line and style name.');return;}
+    if(styles.some(x=>x.line===l&&x.style===st)){alert('This style is already saved under '+l+'.');return;}
+    if(!ls.includes(l)||wv!==lwh(l)||svv) api.set('lines',lsid(l),{line:l,target:lineDoc(l).target,wh:wv,sv:svv||lsv(l)});
+    api.set('styles',sid(l,st),{line:l,style:st,ranges:[]});
+    $('#ss').value='';
+  };
+  document.querySelectorAll('[data-sdel]').forEach(b=>b.onclick=()=>{
+    const sty=styles.find(x=>sid(x.line,x.style)===b.dataset.sdel);if(!sty) return;
+    if(Object.values(entries).some(e=>e.line===sty.line&&e.style===sty.style)){alert('This style has production history on some dates, so it cannot be deleted. It is only not running on '+fmtD(D())+'.');return;}
+    if(confirm('Delete saved style "'+sty.style+'" ('+sty.line+') permanently?')) api.del('styles',b.dataset.sdel);
+  });
   // Supervisor list: add / rename / delete, and pick per line
   if($('#newsv-add')) $('#newsv-add').onclick=()=>{
     const n=$('#newsv').value.trim();
@@ -861,6 +1399,11 @@ function renderSetup(){
   });
   // Auto-fill SV when line selected
   if($('#sl')) $('#sl').addEventListener('input',()=>{const l=$('#sl').value.trim();if($('#ssv')&&l)$('#ssv').value=lsv(l);});
+  document.querySelectorAll('[data-qsc]').forEach(cb=>cb.onchange=()=>{
+    const v=cb.dataset.qsc,arr=pinnedViews(),i=arr.indexOf(v);
+    if(cb.checked){if(i===-1)arr.push(v);}else if(i>-1)arr.splice(i,1);
+    setPinnedViews(arr);
+  });
   // Save incharge
   if($('#sincharge-save')) $('#sincharge-save').onclick=()=>{
     inchargeName=$('#sincharge').value.trim();
@@ -920,22 +1463,30 @@ function render(force){
   // while typing, live updates must not wipe the field; but a date / line change always redraws the page
   if(!force&&view==='entry'&&a&&a.tagName==='INPUT'&&a.id!=='date'&&a.closest('#entry')){updTotals();return;}
   if(!force&&view==='setup'&&a&&a.tagName==='INPUT'&&a.id!=='date') return;
-  ({dash:renderDash,lanalysis:renderLHA,report:renderReport,entry:renderEntry,setup:renderSetup})[view]();
+  ({dash:renderDash,lanalysis:renderLHA,report:renderReport,entry:renderEntry,ranking:renderRanking,setup:renderSetup})[view]();
 }
 const closeMenu=()=>document.body.classList.remove('menu-open');
 $('#menu-btn').onclick=()=>document.body.classList.toggle('menu-open');
 $('#menu-close').onclick=closeMenu;
 $('#drawer-ov').onclick=closeMenu;
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu();});
-document.querySelectorAll('.nb').forEach(b=>b.onclick=()=>{
-  view=b.dataset.v;
-  $('#view-title').textContent=b.textContent.trim();
+function switchView(v){
+  if(!VIEW_LABELS[v]) return;
+  view=v;
+  $('#view-title').textContent=VIEW_LABELS[view];
   closeMenu();
-  document.querySelectorAll('.nb').forEach(x=>x.classList.toggle('on',x===b));
-  ['dash','lanalysis','report','entry','setup'].forEach(v=>$('#'+v).classList.toggle('hide',v!==view));
+  document.querySelectorAll('.nb').forEach(x=>x.classList.toggle('on',x.dataset.v===view));
+  ['dash','lanalysis','report','entry','ranking','setup'].forEach(vv=>$('#'+vv).classList.toggle('hide',vv!==view));
   $('#lfw').classList.toggle('hide',view==='dash');
+  renderQSC();
   render();
+}
+document.querySelectorAll('.nb').forEach(b=>b.onclick=()=>switchView(b.dataset.v));
+document.addEventListener('click',ev=>{
+  const b=ev.target.closest('[data-navto]');
+  if(b) switchView(b.dataset.navto);
 });
+renderQSC();
 $('#lf').addEventListener('change',()=>{LF=$('#lf').value;render(true);});
 $('#date').addEventListener('change',()=>{const ae=document.activeElement;if(ae&&ae.blur)ae.blur();render(true);});
 document.addEventListener('change',ev=>{
@@ -986,7 +1537,7 @@ function renderReport(){
     <div class="rpt-ctrl">
       <label>Date</label>
       <input type="date" id="rpt-date" value="${RPT_DATE}">
-      <button id="rpt-dl-btn">⬇ Download HD Image</button>
+      <button id="rpt-dl-btn">⬇ Download 4K Image</button>
       <span id="rpt-dl-msg" style="font-size:12px;color:var(--mu)"></span>
     </div>
     <div class="rpt-export" style="overflow-x:auto;-webkit-overflow-scrolling:touch">
@@ -1000,10 +1551,11 @@ function renderReport(){
       <div class="li"><span style="background:#ffff00"></span>60%-79%</div>
       <div class="li"><span style="background:#ff0000"></span>Bellow 60%</div>
     </div>
-        <div class="rpt-title">
+        <div class="rpt-title" style="position:relative">
           <h2>Garments Manufacture JINLITE Bangladesh Limited</h2>
           <h3>Line-wise Summary of Target vs Achievement Data Analysis (线别目标与业绩达成数据分析摘要)</h3>
           <h4 id="rpt-datestr"></h4>
+          <span style="position:absolute;right:0;bottom:0;font-size:15px;font-weight:800;color:#c00000;white-space:nowrap">${FLOOR_NAME}</span>
         </div>
         <div class="rpt-chart-box">
           <div class="rpt-chart-title" id="rpt-chart-title">Line-wise Target vs Achievement Chart</div>
@@ -1226,30 +1778,73 @@ function buildReport(){
 async function downloadRptImage(){
   const btn=document.getElementById('rpt-dl-btn');
   const msg=document.getElementById('rpt-dl-msg');
-  btn.disabled=true; msg.textContent='Generating…';
+  btn.disabled=true; msg.textContent='Generating 4K…';
+  const chartRatioBak=rptChart?rptChart.options.devicePixelRatio:undefined;
   try{
     const card=document.getElementById('rpt-card');
+    const w=card.offsetWidth,h=card.offsetHeight;
+    const mobile=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+    const maxArea=mobile?16e6:120e6,maxDim=16000;
+    // 4K = 3840px wide; reduced only if the browser's canvas limit would be exceeded
+    const scale=Math.max(1,Math.min(3840/w,maxDim/h,Math.sqrt(maxArea/(w*h))));
+    // re-draw the chart at high pixel density so bars/text stay sharp in 4K
+    if(rptChart){rptChart.options.devicePixelRatio=Math.min(scale,6);rptChart.resize();rptChart.update('none');}
     const canvas=await html2canvas(card,{
-      scale:3,
+      scale,
       useCORS:true,
       backgroundColor:'#ffffff',
       logging:false,
-      width:card.offsetWidth,
-      height:card.offsetHeight,
+      width:w,
+      height:h,
       windowWidth:window.innerWidth<=768?1200:window.innerWidth
     });
+    const blob=await new Promise(r=>canvas.toBlob(r,'image/png'));
+    if(!blob) throw new Error('Image too large for this device');
     const link=document.createElement('a');
     const d=RPT_DATE||D();
-    link.download=`Jinlite_Report_${d}.png`;
-    link.href=canvas.toDataURL('image/png',1.0);
+    link.download=`Jinlite_Report_${d}_4K.png`;
+    link.href=URL.createObjectURL(blob);
     link.click();
-    msg.textContent='✓ Downloaded!';
+    setTimeout(()=>URL.revokeObjectURL(link.href),3000);
+    msg.textContent='✓ Downloaded (4K)!';
     setTimeout(()=>msg.textContent='',3000);
   }catch(e){
     msg.textContent='Error: '+e.message;
   }
+  if(rptChart){rptChart.options.devicePixelRatio=chartRatioBak;rptChart.resize();rptChart.update('none');}
   btn.disabled=false;
 }
 
+
+/* ===== Date boxes: show dd/mm/yyyy, turn green when the selected date is today ===== */
+(function(){
+  const desc=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value');
+  const ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>';
+  function paint(inp){
+    const t=inp._dv;if(!t) return;
+    const v=desc.get.call(inp);
+    t.firstChild.textContent=v?(v.slice(8,10)+'/'+v.slice(5,7)+'/'+v.slice(0,4)):'dd/mm/yyyy';
+    t.classList.toggle('today',!!v&&v===iso(new Date()));
+    t.classList.toggle('empty',!v);
+  }
+  function enhance(inp){
+    if(inp.dataset.dv) return;
+    inp.dataset.dv='1';
+    const wrap=document.createElement('span');wrap.className='dwrap';
+    const t=document.createElement('span');t.className='dv';t.innerHTML='<span></span>'+ICON;
+    inp._dv=t;
+    inp.parentNode.insertBefore(wrap,inp);
+    wrap.appendChild(t);wrap.appendChild(inp);
+    Object.defineProperty(inp,'value',{configurable:true,get(){return desc.get.call(this);},set(v){desc.set.call(this,v);paint(this);}});
+    inp.addEventListener('change',()=>paint(inp));
+    inp.addEventListener('input',()=>paint(inp));
+    inp.addEventListener('click',()=>{try{inp.showPicker();}catch(e){}});
+    paint(inp);
+  }
+  const run=()=>document.querySelectorAll('input[type=date]:not([data-dv])').forEach(enhance);
+  new MutationObserver(run).observe(document.body,{childList:true,subtree:true});
+  run();
+  setInterval(()=>document.querySelectorAll('input[type=date][data-dv]').forEach(paint),60000);   // keeps "today" correct after midnight
+})();
 </script>
 </body></html>
