@@ -739,12 +739,6 @@ async function downloadHourly4K(){
     +'<div style="position:relative;text-align:center;font-size:13px;font-weight:700;color:#1e3a5f;margin-bottom:14px">HOURLY PRODUCTION &amp; LOSS PER HOUR — '+fmtD(d)+floorSpan(0)+'</div>';
   const c=tbl.cloneNode(true);
   c.querySelectorAll('.mu').forEach(x=>{x.textContent='';});
-  // Export-only border fix: html2canvas doesn't collapse adjacent cell borders cleanly,
-  // so the grid can render heavier once scaled up for 4K. Force every border to a flat
-  // 1px so it matches the live page's black grid instead of looking doubled/thicker.
-  c.style.borderWidth='1px';c.style.borderColor='#0f172a';
-  c.querySelectorAll('th,td').forEach(cell=>{cell.style.borderWidth='1px';cell.style.borderColor='#0f172a';});
-  c.querySelectorAll('tr.tot td').forEach(cell=>{cell.style.borderTopWidth='2px';cell.style.borderTopColor='#818cf8';});
   wrap.appendChild(c);
   document.body.appendChild(wrap);
   try{
@@ -752,6 +746,15 @@ async function downloadHourly4K(){
     const mobile=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
     const maxArea=mobile?16e6:120e6,maxDim=16000;
     const scale=Math.max(1,Math.min(3840/w,maxDim/h,Math.sqrt(maxArea/(w*h))));
+    // Export-only border fix: html2canvas rasterizes at this scale, so a flat CSS "1px"
+    // border ends up several physical pixels wide in the 4K file and looks much bolder
+    // than the same 1px line on the live (1x) page. Shrink the border width by the same
+    // scale so the line reads exactly as thin in the exported image as it does live.
+    const bw=(1/scale).toFixed(3)+'px', bw2=(2/scale).toFixed(3)+'px';
+    c.style.borderWidth=bw;c.style.borderColor='#0f172a';
+    c.querySelectorAll('th,td').forEach(cell=>{cell.style.borderWidth=bw;cell.style.borderColor='#0f172a';});
+    c.querySelectorAll('tr.tot td').forEach(cell=>{cell.style.borderTopWidth=bw2;cell.style.borderTopColor='#818cf8';});
+    c.querySelectorAll('td.l>div,td.fin>div').forEach(div=>{if(div.style.borderBottomWidth)div.style.borderBottomWidth=bw;});
     const canvas=await html2canvas(wrap,{scale,useCORS:true,backgroundColor:'#ffffff',logging:false,windowWidth:w,windowHeight:h,scrollX:0,scrollY:0});
     const blob=await new Promise(r=>canvas.toBlob(r,'image/png'));
     if(!blob) throw new Error('Image too large for this device');
