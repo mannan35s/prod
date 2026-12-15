@@ -38,6 +38,10 @@ nav{background:#fff;border-bottom:2px solid var(--bd);padding:0 24px;display:fle
 .stb{border:0;background:none;padding:10px 16px;font-size:12.5px;font-weight:600;color:var(--mu);cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px;border-radius:8px 8px 0 0}
 .stb:hover{color:var(--blue);background:#f8fafc}
 .stb.on{color:var(--blue);border-bottom-color:var(--blue);background:var(--blue2)}
+.lnb-wrap{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.lnb{border:1.5px solid var(--bd);background:#f8fafc;color:var(--navy);font-weight:700;font-size:12.5px;padding:7px 16px;border-radius:999px;cursor:pointer}
+.lnb:hover{border-color:var(--blue);color:var(--blue)}
+.lnb.on{background:var(--blue);border-color:var(--blue);color:#fff}
 nav .sp{flex:1}nav .nd{display:flex;align-items:center;gap:8px;padding:8px 0}nav .nd label{font-size:12px;font-weight:500;color:var(--mu)}
 nav select,nav input[type=date]{padding:6px 10px;border:1.5px solid var(--bd);border-radius:7px;font-family:inherit;font-size:13px;color:var(--tx);background:#f8fafc;outline:none}
 nav select:focus,nav input[type=date]:focus{border-color:var(--blue)}
@@ -426,6 +430,7 @@ if(!live){const b=$('#banner');b.classList.remove('hide');b.textContent='Demo mo
 
 let styles=[],lineDocs={},dayTargets={},svList=[],svTried=new Set(),entries={},view='dash',charts={},LF='ALL',started=false,inchargeName=localStorage.getItem('pt_incharge')||'';
 let SETUP_TAB=localStorage.getItem('pt_setuptab')||'factory';
+let LINES_TAB=localStorage.getItem('pt_linestab')||'';
 const SETUP_TABS={factory:'⚙️ Factory Settings',qsc:'⭐ Quick Shortcuts',sv:'🧑\u200d💼 Supervisors',lwsv:'🔗 Line-wise Supervisor',lines:'🏭 Add / Edit Lines & Styles'};
 const VIEW_LABELS={dash:'🏠 Dashboard',lanalysis:'📊 Line Analysis',report:'📋 Report',entry:'✍️ Daily Entry',ranking:'🏆 Ranking',setup:'⚙️ Settings'};
 function pinnedViews(){try{return JSON.parse(localStorage.getItem('pt_pinned')||'[]');}catch(e){return [];}}
@@ -1345,19 +1350,32 @@ function renderSetup(){
       <div class="fi"><label>&nbsp;</label><button class="a" id="ssave" style="background:#475569" title="Save this style under the line without running it on any date">💾 Save to line only</button></div>
     </div>
     <p class="tip">Multiple styles can share one line's target. Targets are saved per date (the date selected at the top): set a new target every day and earlier dates keep their own. Leave target empty to keep the existing one. Working hours = normal (non-OT) hours for this line; used for H/Target and Remaining calculations.</p>
-    <table><thead><tr><th>Line</th><th>Target (${fmtD(D())})</th><th>Wk Hours</th><th>Supervisor</th><th>H/Target</th><th>Style</th><th style="width:80px">Actions</th></tr></thead>
-    <tbody>${ls.map(l=>{const ss=stylesOf(l,D()),n=ss.length;return ss.map((s,k)=>`<tr>`
-      +(k===0?`<td rowspan="${n}"><b>${esc(l)}</b></td>`
-             +`<td rowspan="${n}">${hasT(l,D())||lt(l,D())>0?lt(l,D()).toLocaleString():'<span style="color:var(--red);font-weight:600">Not set</span>'} <button class="e" data-et="${esc(l)}" title="Edit target">✎</button></td>`
-             +`<td rowspan="${n}">${lwh(l)}h <button class="e" data-ew="${esc(l)}" title="Edit working hours">✎</button></td>`
-             +`<td rowspan="${n}">${esc(lsv(l))||'<span style="color:#94a3b8">—</span>'}</td>`
-             +`<td rowspan="${n}">${ht(l,D())}</td>`:'')
-      +`<td class="l">${esc(s.style)}</td>`
-      +`<td><button class="e" data-es="${sid(s.line,s.style)}" title="Edit">✎</button><button class="d" data-del="${sid(s.line,s.style)}" title="Remove from ${fmtD(D())} onward">✕</button></td></tr>`).join('');}).join('')}
-    </tbody></table>
-    ${(()=>{const off=styles.filter(x=>!styleActive(x,D()));return off.length?`<p class="tip" style="margin-top:12px">Saved styles not running on ${fmtD(D())} (＋ runs it on this date · 🗑 deletes it; you can also pick these from the Daily Entry dropdown):</p><div style="display:flex;flex-wrap:wrap;gap:8px">${off.map(x=>`<span style="display:inline-flex;align-items:center;gap:6px;background:#f1f5f9;border-radius:999px;padding:4px 6px 4px 12px;font-weight:600;color:#64748b">${esc(x.line)} · ${esc(x.style)}<button class="e" data-sback="${sid(x.line,x.style)}" title="Run on ${fmtD(D())}">＋</button><button class="d" data-sdel="${sid(x.line,x.style)}" title="Delete saved style">🗑</button></span>`).join('')}</div>`:'';})()}
+    ${(()=>{
+      if(!ls.length) return '<p class="tip">No lines yet. Add one above.</p>';
+      if(!ls.includes(LINES_TAB)) LINES_TAB=ls[0];
+      const curL=LINES_TAB;
+      const curSS=stylesOf(curL,D());
+      const offAll=styles.filter(x=>!styleActive(x,D())&&x.line===curL);
+      return `
+      <div class="lnb-wrap">${ls.map(l=>`<button class="lnb ${l===curL?'on':''}" data-lnb="${esc(l)}">${esc(l)}</button>`).join('')}</div>
+      <div class="lha-stats" style="margin-bottom:14px">
+        <div class="lha-stat"><b>Target (${fmtD(D())})</b><span>${hasT(curL,D())||lt(curL,D())>0?lt(curL,D()).toLocaleString():'<span style="color:var(--red);font-weight:600">Not set</span>'} <button class="e" data-et="${esc(curL)}" title="Edit target">✎</button></span></div>
+        <div class="lha-stat"><b>Wk Hours</b><span>${lwh(curL)}h <button class="e" data-ew="${esc(curL)}" title="Edit working hours">✎</button></span></div>
+        <div class="lha-stat"><b>Supervisor</b><span>${esc(lsv(curL))||'<span style="color:#94a3b8">—</span>'}</span></div>
+        <div class="lha-stat"><b>H/Target</b><span>${ht(curL,D())}</span></div>
+      </div>
+      <table><thead><tr><th>Style</th><th style="width:80px">Actions</th></tr></thead>
+      <tbody>${curSS.length?curSS.map(s=>`<tr><td class="l">${esc(s.style)}</td><td><button class="e" data-es="${sid(s.line,s.style)}" title="Edit">✎</button><button class="d" data-del="${sid(s.line,s.style)}" title="Remove from ${fmtD(D())} onward">✕</button></td></tr>`).join(''):`<tr><td colspan="2" style="color:var(--mu);text-align:center;padding:14px">No style running on ${fmtD(D())} for ${esc(curL)}</td></tr>`}</tbody>
+      </table>
+      ${offAll.length?`<p class="tip" style="margin-top:12px">Saved styles for ${esc(curL)} not running on ${fmtD(D())} (＋ runs it on this date · 🗑 deletes it; you can also pick these from the Daily Entry dropdown):</p><div style="display:flex;flex-wrap:wrap;gap:8px">${offAll.map(x=>`<span style="display:inline-flex;align-items:center;gap:6px;background:#f1f5f9;border-radius:999px;padding:4px 6px 4px 12px;font-weight:600;color:#64748b">${esc(x.style)}<button class="e" data-sback="${sid(x.line,x.style)}" title="Run on ${fmtD(D())}">＋</button><button class="d" data-sdel="${sid(x.line,x.style)}" title="Delete saved style">🗑</button></span>`).join('')}</div>`:''}`;
+    })()}
     </div>`}
   `;
+  document.querySelectorAll('[data-lnb]').forEach(b=>b.onclick=()=>{
+    LINES_TAB=b.dataset.lnb;
+    localStorage.setItem('pt_linestab',LINES_TAB);
+    renderSetup();
+  });
   document.querySelectorAll('[data-stb]').forEach(b=>b.onclick=()=>{
     SETUP_TAB=b.dataset.stb;
     localStorage.setItem('pt_setuptab',SETUP_TAB);
