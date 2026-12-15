@@ -956,7 +956,7 @@ function renderEntry(){
         +ltCellAt(k)+llCellAt(k)+lrCellAt(k)+lhlCellAt(k)+lnphCellAt(k)+'</tr>';
     });
     if(edit){
-      const back=styles.filter(x=>x.line===l&&!styleActive(x,d)).map(x=>x.style).sort(nat).map(x=>`<option value="${esc(x)}">${esc(x)}</option>`).join('');
+      const back=styles.filter(x=>x.line===l).map(x=>x.style).sort(nat).map(x=>`<option value="${esc(x)}">${esc(x)}</option>`).join('');
       const addCell=`<td class="l sk2" style="min-width:200px"><select class="addsel" data-addl="${esc(l)}" style="max-width:190px;padding:4px 6px;border:1.5px dashed var(--bd);border-radius:6px;font-size:12px;background:#fff"><option value="">+ Add style…</option>${back}<option value="__new__">✏️ Type a new style…</option></select></td>`;
       const idx=n,first=n===0;
       rows+=`<tr class="addrow${first?' lstart':''}" data-l="${esc(l)}" style="background:#f8fafc">`
@@ -1351,11 +1351,11 @@ function renderSetup(){
       if(!ls.length) return '<p class="tip">No lines yet. Add one above.</p>';
       if(!ls.includes(LINES_TAB)) LINES_TAB=ls[0];
       const curL=LINES_TAB;
-      const curSS=stylesOf(curL,D());
+      const curSS=styles.filter(x=>x.line===curL);
       return `
       <div class="lnb-wrap">${ls.map(l=>`<button class="lnb ${l===curL?'on':''}" data-lnb="${esc(l)}">${esc(l)}</button>`).join('')}</div>
-      <table><thead><tr><th>Style</th><th style="width:80px">Actions</th></tr></thead>
-      <tbody>${curSS.length?curSS.map(s=>`<tr><td class="l">${esc(s.style)}</td><td><button class="e" data-es="${sid(s.line,s.style)}" title="Edit">✎</button><button class="d" data-del="${sid(s.line,s.style)}" title="Remove from ${fmtD(D())} onward">✕</button></td></tr>`).join(''):`<tr><td colspan="2" style="color:var(--mu);text-align:center;padding:14px">No style running on ${fmtD(D())} for ${esc(curL)}</td></tr>`}</tbody>
+      <table><thead><tr><th>Style</th><th style="width:110px">Status</th><th style="width:80px">Actions</th></tr></thead>
+      <tbody>${curSS.length?curSS.map(s=>{const run=styleActive(s,D());return `<tr><td class="l">${esc(s.style)}</td><td>${run?`<span style="color:var(--green);font-weight:700;font-size:12px">● Running today</span>`:`<span style="color:var(--mu);font-size:12px">Not running today</span>`}</td><td><button class="e" data-es="${sid(s.line,s.style)}" title="Edit">✎</button><button class="d" data-del="${sid(s.line,s.style)}" title="${run?`Stop from ${fmtD(D())} onward`:'Remove saved style'}">✕</button></td></tr>`;}).join(''):`<tr><td colspan="3" style="color:var(--mu);text-align:center;padding:14px">No styles saved for ${esc(curL)} yet</td></tr>`}</tbody>
       </table>`;
     })()}
     </div>`}
