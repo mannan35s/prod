@@ -1343,13 +1343,10 @@ function renderSetup(){
     <div class="sf">
       <div class="fi"><label>Line</label><input id="sl" placeholder="e.g. C-08" size="10" list="ll"><datalist id="ll">${ls.map(l=>`<option value="${esc(l)}">`).join('')}</datalist></div>
       <div class="fi"><label>Style Name</label><input id="ss" placeholder="Style / 款号" size="22"></div>
-      <div class="fi"><label>Supervisor</label><select id="ssv"><option value="">— select —</option>${svList.map(n=>`<option value="${esc(n)}">${esc(n)}</option>`).join('')}</select></div>
-      <div class="fi"><label>Target for ${fmtD(D())}</label><input id="st" type="number" min="0" placeholder="Pieces" style="width:120px"></div>
-      <div class="fi"><label>Working Hours</label><select id="swh"><option value="8">8 hrs (normal)</option><option value="12">12 hrs</option></select></div>
       <div class="fi"><label>&nbsp;</label><button class="a" id="sadd">Add / Update</button></div>
       <div class="fi"><label>&nbsp;</label><button class="a" id="ssave" style="background:#475569" title="Save this style under the line without running it on any date">💾 Save to line only</button></div>
     </div>
-    <p class="tip">Multiple styles can share one line's target. Targets are saved per date (the date selected at the top): set a new target every day and earlier dates keep their own. Leave target empty to keep the existing one. Working hours = normal (non-OT) hours for this line; used for H/Target and Remaining calculations.</p>
+    <p class="tip">Multiple styles can share one line's target. A brand-new line starts with target 0 and 8 working hours — set the real Target, Wk Hours and Supervisor from the line's own tab below (✎ icons). Pick the supervisor for a line in the Line-wise Supervisor tab.</p>
     ${(()=>{
       if(!ls.length) return '<p class="tip">No lines yet. Add one above.</p>';
       if(!ls.includes(LINES_TAB)) LINES_TAB=ls[0];
@@ -1382,20 +1379,22 @@ function renderSetup(){
     renderSetup();
   });
   if($('#sadd')) $('#sadd').onclick=()=>{
-    const l=$('#sl').value.trim(),s=$('#ss').value.trim(),tv=$('#st').value,wv=parseInt($('#swh').value)||8,svv=($('#ssv')?$('#ssv').value.trim():'');
+    const l=$('#sl').value.trim(),s=$('#ss').value.trim();
     if(!l||!s){alert('Enter line and style name.');return;}
-    if(tv===''&&!ls.includes(l)){alert('New line: enter its daily target.');return;}
-    if(tv!==''||!ls.includes(l)||wv!==lwh(l)||svv) api.set('lines',lsid(l),{line:l,target:lineDoc(l).target,wh:wv,sv:svv||lsv(l)});
-    if(tv!=='') setDayTarget(l,D(),tv);
+    const isNew=!ls.includes(l);
+    if(isNew) api.set('lines',lsid(l),{line:l,target:0,wh:8,sv:''});
     addStyleOn(l,s,D());
+    if(isNew){LINES_TAB=l;localStorage.setItem('pt_linestab',LINES_TAB);}
   };
   if($('#ssave')) $('#ssave').onclick=()=>{
-    const l=$('#sl').value.trim(),st=$('#ss').value.trim(),wv=parseInt($('#swh').value)||8,svv=($('#ssv')?$('#ssv').value.trim():'');
+    const l=$('#sl').value.trim(),st=$('#ss').value.trim();
     if(!l||!st){alert('Enter line and style name.');return;}
     if(styles.some(x=>x.line===l&&x.style===st)){alert('This style is already saved under '+l+'.');return;}
-    if(!ls.includes(l)||wv!==lwh(l)||svv) api.set('lines',lsid(l),{line:l,target:lineDoc(l).target,wh:wv,sv:svv||lsv(l)});
+    const isNew=!ls.includes(l);
+    if(isNew) api.set('lines',lsid(l),{line:l,target:0,wh:8,sv:''});
     api.set('styles',sid(l,st),{line:l,style:st,ranges:[]});
     $('#ss').value='';
+    if(isNew){LINES_TAB=l;localStorage.setItem('pt_linestab',LINES_TAB);}
   };
   document.querySelectorAll('[data-sdel]').forEach(b=>b.onclick=()=>{
     const sty=styles.find(x=>sid(x.line,x.style)===b.dataset.sdel);if(!sty) return;
@@ -1429,7 +1428,6 @@ function renderSetup(){
     api.set('lines',lsid(l),{line:l,target:lineDoc(l).target,wh:lwh(l),sv:sel.value});
   });
   // Auto-fill SV when line selected
-  if($('#sl')) $('#sl').addEventListener('input',()=>{const l=$('#sl').value.trim();if($('#ssv')&&l)$('#ssv').value=lsv(l);});
   document.querySelectorAll('[data-qsc]').forEach(cb=>cb.onchange=()=>{
     const v=cb.dataset.qsc,arr=pinnedViews(),i=arr.indexOf(v);
     if(cb.checked){if(i===-1)arr.push(v);}else if(i>-1)arr.splice(i,1);
