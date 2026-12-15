@@ -34,6 +34,10 @@ header{background:var(--navy);color:#fff;padding:0 24px;height:56px;display:flex
 nav{background:#fff;border-bottom:2px solid var(--bd);padding:0 24px;display:flex;align-items:center;gap:2px;box-shadow:var(--sh);position:sticky;top:56px;z-index:9}
 .nb{border:0;background:none;padding:14px 18px;font-size:13px;font-weight:600;color:var(--mu);cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px}
 .nb:hover{color:var(--blue)}.nb.on{color:var(--blue);border-bottom-color:var(--blue)}
+.stb-wrap{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px;border-bottom:1.5px solid var(--bd);padding-bottom:0}
+.stb{border:0;background:none;padding:10px 16px;font-size:12.5px;font-weight:600;color:var(--mu);cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px;border-radius:8px 8px 0 0}
+.stb:hover{color:var(--blue);background:#f8fafc}
+.stb.on{color:var(--blue);border-bottom-color:var(--blue);background:var(--blue2)}
 nav .sp{flex:1}nav .nd{display:flex;align-items:center;gap:8px;padding:8px 0}nav .nd label{font-size:12px;font-weight:500;color:var(--mu)}
 nav select,nav input[type=date]{padding:6px 10px;border:1.5px solid var(--bd);border-radius:7px;font-family:inherit;font-size:13px;color:var(--tx);background:#f8fafc;outline:none}
 nav select:focus,nav input[type=date]:focus{border-color:var(--blue)}
@@ -410,6 +414,8 @@ const api=(()=>{
 if(!live){const b=$('#banner');b.classList.remove('hide');b.textContent='Demo mode: data saved in this browser only. Paste your Firebase config to save online.';}
 
 let styles=[],lineDocs={},dayTargets={},svList=[],svTried=new Set(),entries={},view='dash',charts={},LF='ALL',started=false,inchargeName=localStorage.getItem('pt_incharge')||'';
+let SETUP_TAB=localStorage.getItem('pt_setuptab')||'factory';
+const SETUP_TABS={factory:'⚙️ Factory Settings',qsc:'⭐ Quick Shortcuts',sv:'🧑\u200d💼 Supervisors',lwsv:'🔗 Line-wise Supervisor',lines:'🏭 Add / Edit Lines & Styles'};
 const VIEW_LABELS={dash:'🏠 Dashboard',lanalysis:'📊 Line Analysis',report:'📋 Report',entry:'✍️ Daily Entry',ranking:'🏆 Ranking',setup:'⚙️ Settings'};
 function pinnedViews(){try{return JSON.parse(localStorage.getItem('pt_pinned')||'[]');}catch(e){return [];}}
 function setPinnedViews(arr){localStorage.setItem('pt_pinned',JSON.stringify(arr));renderQSC();}
@@ -1302,19 +1308,24 @@ function renderRanking(){
 /* ---- Setup ---- */
 function renderSetup(){
   const ls=lineNames();
+  const T=SETUP_TAB;
   $('#setup').innerHTML=`
+  <div class="stb-wrap">${Object.entries(SETUP_TABS).map(([k,label])=>`<button class="stb ${k===T?'on':''}" data-stb="${k}">${label}</button>`).join('')}</div>
+  ${T!=='factory'?'':`
   <div class="box"><h3>Factory Settings</h3>
     <div class="sf" style="margin-bottom:16px;padding-bottom:14px;border-bottom:1.5px solid var(--bd)">
       <div class="fi"><label>In-charge Name (Global)</label><input id="sincharge" placeholder="e.g. Parnesh Talukdar" size="26" value="${esc(inchargeName)}"></div>
       <div class="fi"><label>&nbsp;</label><button class="a" id="sincharge-save">Save</button></div>
     </div>
-  </div>
+  </div>`}
+  ${T!=='qsc'?'':`
   <div class="box"><h3>Quick Shortcuts (Top Bar)</h3>
     <p class="tip">Tick the tabs you want as quick-jump buttons next to the page title at the top, so you can switch without opening the menu.</p>
     <div style="display:flex;flex-wrap:wrap;gap:10px">
       ${['dash','lanalysis','report','entry','ranking'].map(v=>`<label class="qsclab"><input type="checkbox" data-qsc="${v}" ${pinnedViews().includes(v)?'checked':''}>${VIEW_LABELS[v]}</label>`).join('')}
     </div>
-  </div>
+  </div>`}
+  ${T!=='sv'?'':`
   <div class="box"><h3>Supervisors</h3>
     <div class="sf">
       <div class="fi"><label>Supervisor Name</label><input id="newsv" placeholder="e.g. Rakib Hasan" size="24"></div>
@@ -1322,11 +1333,13 @@ function renderSetup(){
     </div>
     <p class="tip">Add each supervisor once, then just pick the name from the dropdown for any line. For a line with two supervisors, add them as one name (e.g. "Mirajul &amp; Abu Hanif Sheikh").</p>
     <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:6px">${svList.length?svList.map(n=>`<span style="display:inline-flex;align-items:center;gap:6px;background:#eef2f7;border-radius:999px;padding:4px 6px 4px 12px;font-weight:600">${esc(n)}<button class="e" data-svedit="${esc(n)}" title="Rename">✎</button><button class="d" data-svdel="${esc(n)}" title="Delete">✕</button></span>`).join(''):'<span style="color:var(--mu)">No supervisors yet.</span>'}</div>
-  </div>
+  </div>`}
+  ${T!=='lwsv'?'':`
   <div class="box"><h3>Line-wise Supervisor</h3>
     <p class="tip">Choose the supervisor for each line once. It is then filled in automatically for that line everywhere (Report, Daily Entry), and when you add a new style to the line.</p>
     ${ls.length?`<table><thead><tr><th>Line</th><th>Supervisor</th></tr></thead><tbody>${ls.map(l=>`<tr><td class="l"><b>${esc(l)}</b></td><td><select data-svsel="${esc(l)}" style="min-width:220px;padding:6px 8px">${svOptions(l)}</select></td></tr>`).join('')}</tbody></table>`:'<p class="tip">Add a line below first.</p>'}
-  </div>
+  </div>`}
+  ${T!=='lines'?'':`
   <div class="box"><h3>Add / Edit Lines &amp; Styles</h3>
     <div class="sf">
       <div class="fi"><label>Line</label><input id="sl" placeholder="e.g. C-08" size="10" list="ll"><datalist id="ll">${ls.map(l=>`<option value="${esc(l)}">`).join('')}</datalist></div>
@@ -1349,8 +1362,14 @@ function renderSetup(){
       +`<td><button class="e" data-es="${sid(s.line,s.style)}" title="Edit">✎</button><button class="d" data-del="${sid(s.line,s.style)}" title="Remove from ${fmtD(D())} onward">✕</button></td></tr>`).join('');}).join('')}
     </tbody></table>
     ${(()=>{const off=styles.filter(x=>!styleActive(x,D()));return off.length?`<p class="tip" style="margin-top:12px">Saved styles not running on ${fmtD(D())} (＋ runs it on this date · 🗑 deletes it; you can also pick these from the Daily Entry dropdown):</p><div style="display:flex;flex-wrap:wrap;gap:8px">${off.map(x=>`<span style="display:inline-flex;align-items:center;gap:6px;background:#f1f5f9;border-radius:999px;padding:4px 6px 4px 12px;font-weight:600;color:#64748b">${esc(x.line)} · ${esc(x.style)}<button class="e" data-sback="${sid(x.line,x.style)}" title="Run on ${fmtD(D())}">＋</button><button class="d" data-sdel="${sid(x.line,x.style)}" title="Delete saved style">🗑</button></span>`).join('')}</div>`:'';})()}
-    </div>`;
-  $('#sadd').onclick=()=>{
+    </div>`}
+  `;
+  document.querySelectorAll('[data-stb]').forEach(b=>b.onclick=()=>{
+    SETUP_TAB=b.dataset.stb;
+    localStorage.setItem('pt_setuptab',SETUP_TAB);
+    renderSetup();
+  });
+  if($('#sadd')) $('#sadd').onclick=()=>{
     const l=$('#sl').value.trim(),s=$('#ss').value.trim(),tv=$('#st').value,wv=parseInt($('#swh').value)||8,svv=($('#ssv')?$('#ssv').value.trim():'');
     if(!l||!s){alert('Enter line and style name.');return;}
     if(tv===''&&!ls.includes(l)){alert('New line: enter its daily target.');return;}
