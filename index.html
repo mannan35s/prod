@@ -739,13 +739,11 @@ async function downloadHourly4K(){
     +'<div style="position:relative;text-align:center;font-size:13px;font-weight:700;color:#1e3a5f;margin-bottom:14px">HOURLY PRODUCTION &amp; LOSS PER HOUR — '+fmtD(d)+floorSpan(0)+'</div>';
   const c=tbl.cloneNode(true);
   c.querySelectorAll('.mu').forEach(x=>{x.textContent='';});
-  // Export-only thin borders: html2canvas doesn't collapse adjacent cell borders cleanly,
-  // so the grid can render ~2x heavier once scaled up for 4K. Force 1px + lighter colors
-  // here only (the live page's black grid is untouched); the style-divider lines inside
-  // the Finished/Style Name cells are separate <div> borders and are left alone.
-  c.style.borderWidth='1px';c.style.borderColor='#1e3a5f';
-  c.querySelectorAll('th').forEach(cell=>{cell.style.borderWidth='1px';cell.style.borderColor='rgba(255,255,255,.28)';});
-  c.querySelectorAll('td').forEach(cell=>{cell.style.borderWidth='1px';cell.style.borderColor='#b6c2d1';});
+  // Export-only border fix: html2canvas doesn't collapse adjacent cell borders cleanly,
+  // so the grid can render heavier once scaled up for 4K. Force every border to a flat
+  // 1px so it matches the live page's black grid instead of looking doubled/thicker.
+  c.style.borderWidth='1px';c.style.borderColor='#0f172a';
+  c.querySelectorAll('th,td').forEach(cell=>{cell.style.borderWidth='1px';cell.style.borderColor='#0f172a';});
   c.querySelectorAll('tr.tot td').forEach(cell=>{cell.style.borderTopWidth='2px';cell.style.borderTopColor='#818cf8';});
   wrap.appendChild(c);
   document.body.appendChild(wrap);
