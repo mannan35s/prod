@@ -286,6 +286,33 @@ body.menu-open #drawer-ov{opacity:1;pointer-events:auto}
 .m-bar i{display:block;height:100%;border-radius:99px}
 .m-rmk{margin-top:8px;font-size:11px;color:#64748b;font-weight:600}
 .m-rmk .rmk{margin-top:3px;border:1px solid #cbd5e1;border-radius:6px;min-height:36px;padding:6px 8px;font-size:16px;color:#1e293b;font-weight:500;text-align:left;outline:none;white-space:pre-wrap;word-break:break-word}
+
+/* ===== THEME: soft violet dashboard (sidebar + rounded cards) ===== */
+:root{--navy:#5b4fb5;--blue:#7c6fd6;--blue2:#e6e2fc;--bg:#eeebfd;--bd:#e4dff8;--mu:#7a76a6;--tx:#2b2748;--sh:0 4px 18px rgba(98,84,190,.10)}
+body{background:var(--bg)}
+header{background:#fff;color:var(--navy);box-shadow:var(--sh)}
+.h-t h1{color:var(--navy)}.h-t small{color:var(--mu);opacity:1}
+.h-btn,.h-menu{background:var(--blue2);border:0;color:var(--navy)}
+.h-logo{padding:0;background:none}
+nav{background:transparent;border:0;box-shadow:none}
+#view-title{font-size:18px;letter-spacing:.6px;text-transform:uppercase;color:var(--navy)}
+nav select,nav input[type=date]{background:#fff;border:1.5px solid var(--bd);border-radius:20px;padding:7px 14px}
+#drawer{background:linear-gradient(180deg,#7468cf,#5b4fb5);box-shadow:none}
+.dr-hd{background:transparent;letter-spacing:1.5px;font-size:12px;opacity:.85;padding:22px 22px 10px}
+#drawer .nb{width:auto;margin:4px 14px;padding:12px 16px;border:0;border-radius:14px;color:#ebe8ff}
+#drawer .nb:hover{background:rgba(255,255,255,.14)}
+#drawer .nb.on{background:#fff;color:var(--navy);box-shadow:0 4px 12px rgba(0,0,0,.15)}
+.kpi,.box{border-radius:18px}
+.kpi{border-left:0;border-top:4px solid var(--blue)}
+.box h3{color:var(--navy)}
+thead th{background:var(--navy)}
+tbody tr:nth-child(even){background:#f7f5ff}tbody tr:hover{background:var(--blue2)}
+@media(min-width:1000px){
+  #drawer{transform:none;width:232px;z-index:20}
+  #menu-btn,#menu-close,#drawer-ov{display:none!important}
+  header,nav,main{margin-left:232px}
+  main{max-width:none;margin-right:0;padding:8px 28px 28px}
+}
 </style>
 </head>
 <body>
