@@ -182,6 +182,17 @@ button.d{background:none;border:0;color:var(--red);cursor:pointer;font-size:14px
 .lha-prog-fill{height:100%;border-radius:6px;transition:width .3s}
 .lha-mini-wrap{margin-bottom:16px}
 .lha-mini-wrap canvas{max-height:160px!important}
+.lha-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.lha-card{border:1px solid var(--bd);border-radius:10px;overflow:hidden;background:#fff;display:flex;flex-direction:column;cursor:pointer;transition:box-shadow .15s}
+.lha-card:hover{box-shadow:var(--sh)}
+.lha-card-hd{background:var(--navy);color:#fff;padding:8px 12px;display:flex;align-items:center;gap:8px}
+.lha-card-hd b{font-size:13px}
+.lha-card-bd{padding:10px 12px;font-size:11.5px}
+.lha-card-row{display:flex;justify-content:space-between;color:var(--mu);margin-bottom:3px}
+.lha-card-row b{color:var(--tx)}
+.lha-card-bar{background:var(--bd);border-radius:5px;height:8px;overflow:hidden;margin:7px 0}
+.lha-card-bar>div{height:100%;border-radius:5px}
+.lha-card-need{font-weight:700;text-align:right;font-size:11.5px}
 .ot-row td{background:#fff7ed!important}
 .ot-row:hover td{background:#fde68a!important}
 .hr-warn td.nph-cell{background:#fef9c3;color:#92400e;font-weight:700}
@@ -844,7 +855,7 @@ function buildLHA(){
 function buildLHA_All(d){
   const ls=lineNames();
   if(!ls.length){$('#lha-body').innerHTML='<p style="color:var(--mu);text-align:center;padding:20px">No lines configured.</p>';return;}
-  let html='';
+  let html='<div class="lha-grid">';
   ls.forEach(l=>{
     const wh=lwh(l),tgt=lt(l,d),htgt2=ht(l,d);
     const rows=lineRows(d,l);
@@ -864,45 +875,28 @@ function buildLHA_All(d){
     const nphNum2=nph2!=null?Number(nph2):null;
     const prog=Math.min(100,achP!=null?Math.round(achP*100):0);
     const progC=prog>=100?'var(--green)':prog>=80?'var(--blue)':prog>=60?'var(--amber)':'var(--red)';
-    const tRows2=hrs2.map(h=>{
-      if(!h.entered&&h.isOT)return'';
-      const diff=h.entered&&!h.isOT?h.o-h.htgt:null;
-      const eff=h.entered&&!h.isOT&&h.htgt>0?((h.o/h.htgt)*100).toFixed(0)+'%':'·';
-      const isLast=h.i===lastEnt&&!h.isOT;
-      const nphHtml=isLast?(nph2!=null?(hLeft2>0?`<b>${nph2}/hr</b>`:'<b style="color:var(--green)">✓</b>'):'·'):'·';
-      const nphStyle=isLast&&nphNum2!=null?(nphNum2>htgt2*1.3?'background:#fee2e2;color:#991b1b':nphNum2>htgt2*1.1?'background:#fef3c7;color:#92400e':'background:var(--green2);color:#065f46'):'';
-      return`<tr class="${h.isOT?'ot-row':''}">
-        <td><b>${ORD[h.i]}${h.isOT?' ⚡':''}</b></td>
-        <td>${h.isOT?'<span class="mu">OT</span>':h.htgt}</td>
-        <td>${h.entered?`<b>${h.o}</b>`:'<span class="mu">·</span>'}</td>
-        <td>${diff!=null?`<span class="${diff<0?'neg':'pos'}">${diff>0?'+':''}${diff}</span>`:'<span class="mu">·</span>'}</td>
-        <td>${eff}</td>
-        <td>${h.entered?`<b>${h.cum}</b>`:'<span class="mu">·</span>'}</td>
-        <td style="${nphStyle}">${nphHtml}</td>
-      </tr>`;
-    }).join('');
-    html+=`<div style="margin-bottom:24px;border:1px solid var(--bd);border-radius:10px;overflow:hidden">
-      <div style="background:var(--navy);color:#fff;padding:10px 16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap">
-        <span style="font-size:14px;font-weight:700">${esc(l)}</span>
-        <span style="font-size:12px;opacity:.8">Target: ${tgt.toLocaleString()} | H/Target: ${htgt2} | Output: ${totOut.toLocaleString()}</span>
-        <span style="margin-left:auto">${achBdg(achP)}</span>
-      </div>
-      <div style="padding:12px 16px">
-        <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">
-          <div style="flex:1;background:var(--bd);border-radius:6px;height:10px;overflow:hidden">
-            <div style="width:${prog}%;height:100%;background:${progC};border-radius:6px"></div>
-          </div>
-          <span style="font-size:12px;font-weight:700;min-width:36px">${prog}%</span>
-          ${nph2!=null&&hLeft2>0?`<span style="font-size:12px;font-weight:600;color:${nphNum2>htgt2*1.3?'var(--red)':nphNum2>htgt2*1.1?'var(--amber)':'var(--green)'}">Need: ${nph2}/hr</span>`:''}
-        </div>
-        <table>
-          <thead><tr><th>Hour</th><th>H/Target</th><th>Output</th><th>+/−</th><th>Eff%</th><th>Cumulative</th><th>Need/Hr</th></tr></thead>
-          <tbody>${tRows2||`<tr><td colspan="7" style="color:var(--mu);text-align:center;padding:14px">No data</td></tr>`}</tbody>
-        </table>
+    const lastOut=lastEnt>=0?hrs2[lastEnt].o:null;
+    const lastEff=lastEnt>=0&&htgt2>0?((hrs2[lastEnt].o/htgt2)*100).toFixed(0)+'%':'·';
+    const needColor=nphNum2==null?'var(--green)':nphNum2>htgt2*1.3?'var(--red)':nphNum2>htgt2*1.1?'var(--amber)':'var(--green)';
+    html+=`<div class="lha-card">
+      <div class="lha-card-hd"><b>${esc(l)}</b><span style="margin-left:auto">${achBdg(achP)}</span></div>
+      <div class="lha-card-bd">
+        <div class="lha-card-row"><span>Target</span><b>${tgt.toLocaleString()}</b></div>
+        <div class="lha-card-row"><span>Output</span><b>${totOut.toLocaleString()}</b></div>
+        <div class="lha-card-row"><span>H/Target</span><b>${htgt2}</b></div>
+        <div class="lha-card-bar"><div style="width:${prog}%;background:${progC}"></div></div>
+        <div class="lha-card-row"><span>${lastEnt>=0?ORD[lastEnt]+' hr output':'Last hour'}</span><b>${lastOut!=null?lastOut+' ('+lastEff+')':'·'}</b></div>
+        <div class="lha-card-need" style="color:${needColor}">${nph2!=null?(hLeft2>0?'Need: '+nph2+'/hr':'✓ Done'):'—'}</div>
       </div>
     </div>`;
   });
+  html+='</div>';
   $('#lha-body').innerHTML=html;
+  document.querySelectorAll('.lha-card').forEach(c=>c.onclick=()=>{
+    LHA_LINE=c.querySelector('.lha-card-hd b').textContent;
+    $('#lha-line').value=LHA_LINE;
+    buildLHA();
+  });
 }
 
 /* ---- Daily Entry ---- */
