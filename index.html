@@ -745,16 +745,14 @@ async function downloadHourly4K(){
     const w=wrap.offsetWidth,h=wrap.offsetHeight;
     const mobile=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
     const maxArea=mobile?16e6:120e6,maxDim=16000;
-    const scale=Math.max(1,Math.min(3840/w,maxDim/h,Math.sqrt(maxArea/(w*h))));
-    // Export-only border fix: html2canvas rasterizes at this scale, so a flat CSS "1px"
-    // border ends up several physical pixels wide in the 4K file and looks much bolder
-    // than the same 1px line on the live (1x) page. Shrink the border width by the same
-    // scale so the line reads exactly as thin in the exported image as it does live.
-    const bw=(1/scale).toFixed(3)+'px', bw2=(2/scale).toFixed(3)+'px';
-    c.style.borderWidth=bw;c.style.borderColor='#0f172a';
-    c.querySelectorAll('th,td').forEach(cell=>{cell.style.borderWidth=bw;cell.style.borderColor='#0f172a';});
-    c.querySelectorAll('tr.tot td').forEach(cell=>{cell.style.borderTopWidth=bw2;cell.style.borderTopColor='#818cf8';});
-    c.querySelectorAll('td.l>div,td.fin>div').forEach(div=>{if(div.style.borderBottomWidth)div.style.borderBottomWidth=bw;});
+    // Capped at a modest retina-style 1.75x instead of chasing a literal 3840px-wide "4K"
+    // canvas: html2canvas keeps every border/line proportionally correct relative to the
+    // live page at whatever scale is used, but once the file is opened/viewed at its own
+    // full native pixel size (not shrunk back down to the live page's on-screen size),
+    // a much bigger image makes every line look proportionally bigger too. Capping the
+    // scale keeps the exported file close enough in size that it still reads the same as
+    // the live page when opened directly, while staying sharp.
+    const scale=Math.max(1,Math.min(1.75,3840/w,maxDim/h,Math.sqrt(maxArea/(w*h))));
     const canvas=await html2canvas(wrap,{scale,useCORS:true,backgroundColor:'#ffffff',logging:false,windowWidth:w,windowHeight:h,scrollX:0,scrollY:0});
     const blob=await new Promise(r=>canvas.toBlob(r,'image/png'));
     if(!blob) throw new Error('Image too large for this device');
