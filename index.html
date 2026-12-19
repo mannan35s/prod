@@ -90,7 +90,7 @@ nav select:focus,nav input[type=date]:focus{border-color:var(--blue)}
 .entry-scroll input[type=number]{-moz-appearance:textfield;appearance:textfield}
 .entry-scroll input[type=number]::-webkit-outer-spin-button,.entry-scroll input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;appearance:none;margin:0;display:none}
 .entry-scroll td.fin,#hourly-box td.fin{min-width:78px;font-weight:700;color:#166534;background:#ecfdf5;text-align:center}
-.entry-scroll td.note-cell{background:#fef3c7;color:#92400e;font-weight:600;text-align:left;padding:7px 10px;white-space:normal}
+.entry-scroll td.note-cell{background:#fef3c7;color:#dc2626;font-weight:600;text-align:center;padding:7px 10px;white-space:normal}
 .note-add-btn{opacity:.55}
 .note-add-btn:hover{opacity:1}
 .entry-scroll thead th.fin,#hourly-box thead th.fin{min-width:78px}
@@ -721,7 +721,7 @@ function renderHourly(){
     <table class="grid-tbl"><thead><tr><th>Line</th><th>Style Name</th><th class="fin">Finished</th><th>Daily Target</th><th>H/Target</th>${ORD.map(o=>`<th>${o}</th>`).join('')}<th>Total</th><th>${done?'Loss':'Target Balance'}</th><th style="white-space:nowrap" title="Normal hours left in the shift">Hrs Left</th><th style="white-space:nowrap" title="Pieces needed every hour from now">Need Per Hour</th></tr></thead>
     <tbody>${lhData.map(r=>{
       const ss=stylesOf(r.l,d);
-      const names=ss.length?ss.map(x=>{const ex=ent(d,x);return esc(x.style)+(ex&&ex.note?` <span style="color:#92400e;font-weight:700" title="${esc(ex.note)}">⚠️ ${esc(ex.note)}</span>`:'');}):['<span class="mu">·</span>'];
+      const names=ss.length?ss.map(x=>{const ex=ent(d,x);return esc(x.style)+(ex&&ex.note?` <span style="color:#dc2626;font-weight:700" title="${esc(ex.note)}">${esc(ex.note)}</span>`:'');}):['<span class="mu">·</span>'];
       const fins=ss.length?ss.map(s=>{const e=ent(d,s),fo=e?rowTot(e):0;return fo>0?fo.toLocaleString():'-';}):['<span class="mu">·</span>'];
       const divList=arr=>arr.map((v,i)=>`<div style="padding:7px 10px;${i<arr.length-1?'border-bottom:1px solid #0f172a;':''}">${v}</div>`).join('');
       return`<tr><td class="l"><b>${esc(r.l)}</b></td><td class="l" style="padding:0">${divList(names)}</td><td class="fin" style="padding:0">${divList(fins)}</td><td>${lt(r.l,d).toLocaleString()}</td><td>${ht(r.l,d)}</td>${r.hrs.map((x,i)=>hCell(x,r.l,i)).join('')}<td><b>${r.s.o.toLocaleString()}</b></td><td>${remC(r.s.o-r.s.t)}</td><td>${r.lhr>=0?r.hLeft:'<span class="mu">·</span>'}</td><td>${r.lhr>=0?(r.nph!=null?`<span class="nph">${r.nph}</span> Pieces`:'<b style="color:var(--green)">✓</b>'):'<span class="mu">·</span>'}</td></tr>`;
@@ -1036,7 +1036,7 @@ function renderEntry(){
         ?`<td class="l sk2">${esc(s.style)} <button class="d" data-rmst="${sid(s.line,s.style)}" title="Remove from ${fmtD(d)} onward">✕</button></td>`
         :`<td class="l sk2">${esc(s.style)}</td>`;
       const hours=note
-        ?`<td colspan="${HRS}" class="note-cell">⚠️ <span>${esc(note)}</span>${edit?` <button class="e" data-editnote="${sid(s.line,s.style)}" title="Edit note">✎</button><button class="d" data-clearnote="${sid(s.line,s.style)}" title="Clear note and re-enable hourly entry">✕</button>`:''}</td>`
+        ?`<td colspan="${HRS}" class="note-cell"><span>${esc(note)}</span>${edit?` <button class="e" data-editnote="${sid(s.line,s.style)}" title="Edit note">✎</button><button class="d" data-clearnote="${sid(s.line,s.style)}" title="Clear note and re-enable hourly entry">✕</button>`:''}</td>`
         :Array.from({length:HRS},(_,i)=>edit
           ?`<td><input type="number" min="0" class="${i>=wh?'ot':''}" data-i="${i}" value="${h[i]==null?'':h[i]}"></td>`
           :`<td class="${i>=wh?'otv':''}" style="text-align:center">${h[i]==null||h[i]===''?'':h[i]}</td>`).join('')
