@@ -735,8 +735,11 @@ async function downloadHourly4K(){
   const d=D();
   const wrap=document.createElement('div');
   wrap.style.cssText='position:fixed;left:-99999px;top:0;background:#fff;padding:28px;font-family:Inter,Arial,sans-serif;width:max-content';
-  wrap.innerHTML='<div style="text-align:center;font-size:19px;font-weight:800;color:#1e3a5f;text-transform:uppercase;letter-spacing:.3px;margin-bottom:4px">Garments Manufacture JINLITE Bangladesh Limited</div>'
-    +'<div style="position:relative;text-align:center;font-size:13px;font-weight:700;color:#1e3a5f;margin-bottom:14px">HOURLY PRODUCTION &amp; LOSS PER HOUR — '+fmtD(d)+floorSpan(0)+'</div>';
+  const logoSrc=($('img.h-logo')||{}).src||'';
+  wrap.innerHTML='<div style="position:relative;margin-bottom:4px;min-height:56px">'
+    +(logoSrc?'<img src="'+logoSrc+'" alt="Jinlite" style="position:absolute;left:0;top:0;height:56px;display:block">':'')
+    +'<div style="text-align:center;font-size:19px;font-weight:800;color:#1e3a5f;text-transform:uppercase;letter-spacing:.3px;margin-bottom:4px;padding-top:6px">Garments Manufacture JINLITE Bangladesh Limited</div>'
+    +'<div style="position:relative;text-align:center;font-size:13px;font-weight:700;color:#1e3a5f;margin-bottom:14px">HOURLY PRODUCTION &amp; LOSS PER HOUR — '+fmtD(d)+floorSpan(0)+'</div></div>';
   const c=tbl.cloneNode(true);
   c.querySelectorAll('.mu').forEach(x=>{x.textContent='';});
   wrap.appendChild(c);
@@ -1102,8 +1105,11 @@ async function downloadEntry4K(){
   const d=D();
   const wrap=document.createElement('div');
   wrap.style.cssText='position:fixed;left:-99999px;top:0;background:#fff;padding:28px;font-family:Inter,Arial,sans-serif;width:max-content';
-  wrap.innerHTML='<div style="text-align:center;font-size:19px;font-weight:800;color:#1e3a5f;text-transform:uppercase;letter-spacing:.3px;margin-bottom:4px">Garments Manufacture JINLITE Bangladesh Limited</div>'
-    +'<div style="position:relative;text-align:center;font-size:13px;font-weight:700;color:#1e3a5f;margin-bottom:14px">HOURLY PRODUCTION DATA — '+fmtD(d)+floorSpan(0)+'</div><div class="entry-scroll" style="overflow:visible"></div>';
+  const logoSrc=($('img.h-logo')||{}).src||'';
+  wrap.innerHTML='<div style="position:relative;margin-bottom:4px;min-height:56px">'
+    +(logoSrc?'<img src="'+logoSrc+'" alt="Jinlite" style="position:absolute;left:0;top:0;height:56px;display:block">':'')
+    +'<div style="text-align:center;font-size:19px;font-weight:800;color:#1e3a5f;text-transform:uppercase;letter-spacing:.3px;margin-bottom:4px;padding-top:6px">Garments Manufacture JINLITE Bangladesh Limited</div>'
+    +'<div style="position:relative;text-align:center;font-size:13px;font-weight:700;color:#1e3a5f;margin-bottom:14px">HOURLY PRODUCTION DATA — '+fmtD(d)+floorSpan(0)+'</div></div><div class="entry-scroll" style="overflow:visible"></div>';
   const c=tbl.cloneNode(true);
   c.querySelectorAll('.sk1,.sk2,th').forEach(e=>{e.style.position='static';});
   wrap.querySelector('.entry-scroll').appendChild(c);
