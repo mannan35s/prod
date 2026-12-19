@@ -753,6 +753,27 @@ async function downloadHourly4K(){
     // scale keeps the exported file close enough in size that it still reads the same as
     // the live page when opened directly, while staying sharp.
     const scale=Math.max(1,Math.min(1.75,3840/w,maxDim/h,Math.sqrt(maxArea/(w*h))));
+    // Export-only border fix: html2canvas does not honour the table's border-collapse:collapse,
+    // so every adjacent pair of cells each paints their own full border at the shared edge —
+    // doubling the apparent line thickness versus the live (properly collapsed) page. Give each
+    // grid line exactly one owner (a cell's own right/bottom edge, plus the very first row/column
+    // for the outer frame) so every line is drawn once, matching the live page's thin grid.
+    c.style.border='none';
+    const allRows=Array.from(c.querySelectorAll('tr'));
+    allRows.forEach((tr,ri)=>{
+      Array.from(tr.children).forEach((cell,ci)=>{
+        cell.style.borderWidth='0';cell.style.borderStyle='solid';cell.style.borderColor='#0f172a';
+        cell.style.borderRightWidth='1px';cell.style.borderBottomWidth='1px';
+        if(ri===0) cell.style.borderTopWidth='1px';
+        if(ci===0) cell.style.borderLeftWidth='1px';
+      });
+    });
+    const totRow=c.querySelector('tr.tot');
+    if(totRow){
+      const idx=allRows.indexOf(totRow),prevRow=allRows[idx-1];
+      if(prevRow) Array.from(prevRow.children).forEach(cell=>{cell.style.borderBottomWidth='2px';cell.style.borderBottomColor='#818cf8';});
+      Array.from(totRow.children).forEach(cell=>{cell.style.borderTopWidth='0';});
+    }
     const canvas=await html2canvas(wrap,{scale,useCORS:true,backgroundColor:'#ffffff',logging:false,windowWidth:w,windowHeight:h,scrollX:0,scrollY:0});
     const blob=await new Promise(r=>canvas.toBlob(r,'image/png'));
     if(!blob) throw new Error('Image too large for this device');
